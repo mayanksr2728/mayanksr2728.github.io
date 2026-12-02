@@ -125,10 +125,28 @@
             letter-spacing: 2px;
         }
         .matrix-title {
-            font-size: 2.2rem;
+            font-size: 2rem;
             color: #a855f7; 
             text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
             margin-bottom: 10px;
+        }
+        .contact-bar {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .contact-bar a {
+            color: #34d399;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(52, 211, 153, 0.4);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .contact-bar a:hover {
+            color: #c084fc;
+            border-color: #c084fc;
         }
         .typewriter-sub {
             font-size: 0.95rem;
@@ -136,8 +154,18 @@
             white-space: nowrap;
             overflow: hidden;
             border-right: 2px solid #10b981;
-            animation: typing 4s steps(50, end), blink .75s step-end infinite;
+            animation: typing 4s steps(55, end), blink .75s step-end infinite;
             max-width: fit-content;
+        }
+        @media (max-width: 768px) {
+            .typewriter-sub {
+                white-space: normal;
+                border-right: none;
+                animation: none;
+            }
+            .matrix-title {
+                font-size: 1.5rem;
+            }
         }
 
         /* Matrix Data Main Dashboard Layout */
@@ -206,12 +234,13 @@
             font-size: 12px;
         }
         .node-meta {
-            font-size: 0.85rem;
-            color: rgba(168, 85, 247, 0.7);
+            font-size: 0.82rem;
+            color: rgba(168, 85, 247, 0.85);
             margin-bottom: 4px;
+            letter-spacing: 0.5px;
         }
         .node-header {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #ffffff;
             font-weight: bold;
             margin-bottom: 6px;
@@ -219,23 +248,41 @@
         .node-data {
             font-size: 0.9rem;
             color: #9ca3af;
-            text-align: justify;
+            line-height: 1.55;
+        }
+        .node-data ul {
+            margin-top: 6px;
+            padding-left: 18px;
+            color: #cbd5e1;
+        }
+        .node-data li {
+            margin-bottom: 4px;
         }
 
         /* Glowing Capability Badges */
+        .skill-group-label {
+            font-size: 0.78rem;
+            color: #10b981;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 14px 0 8px 0;
+        }
+        .skill-group-label:first-of-type {
+            margin-top: 0;
+        }
         .chip-stack {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
         .chip-badge {
             background: rgba(168, 85, 247, 0.08);
             border: 1px solid rgba(168, 85, 247, 0.3);
             color: #c084fc;
-            padding: 8px 14px;
+            padding: 6px 12px;
             border-radius: 4px;
-            font-size: 0.8rem;
-            cursor: pointer;
+            font-size: 0.78rem;
+            cursor: default;
             transition: all 0.2s;
         }
         .chip-badge:hover {
@@ -243,6 +290,24 @@
             border-color: #10b981;
             color: #10b981;
             text-shadow: 0 0 8px #10b981;
+        }
+
+        /* Status Tag Pill */
+        .status-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .status-tag.review {
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(168, 85, 247, 0.35);
+            color: #c084fc;
         }
 
         /* Animations */
@@ -274,150 +339,309 @@
 
         <!-- Terminal Navigation Bar -->
         <nav class="terminal-nav">
-            <button class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRODUCTION]</button>
-            <button class="nav-btn" onclick="switchView('projects-view', this)">[02 // PROJECTS AND RESEARCH]</button>
-            <button class="nav-btn" onclick="switchView('experience-view', this)">[03 // EXPERIENCE]</button>
-            <button class="nav-btn" onclick="switchView('grants-view', this)">[04 // MOMENTO AND GRANTS]</button>
+            <button class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRODUCTION &amp; EDUCATION]</button>
+            <button class="nav-btn" onclick="switchView('projects-view', this)">[02 // RESEARCH &amp; PROJECTS]</button>
+            <button class="nav-btn" onclick="switchView('experience-view', this)">[03 // EXPERIENCE &amp; LABS]</button>
+            <button class="nav-btn" onclick="switchView('grants-view', this)">[04 // TRAINING &amp; HONORS]</button>
         </nav>
 
-        <!-- PAGE 1: INTRODUCTION -->
+        <!-- PAGE 1: INTRODUCTION & EDUCATION -->
         <div id="home-view" class="page-view active-view">
             <header class="terminal-header">
-                <h1 class="matrix-title">MAYANK SINGH | JSS UNIVERSITY | UNIVERSITY OF THE PEOPLE (3.67 GPA)</h1>
-                <div class="typewriter-sub">Sequencing ionising radiation transcriptomics... System: ONLINE</div>
+                <h1 class="matrix-title">MAYANK SINGH | JSS UNIVERSITY | UoPEOPLE (3.78 GPA)</h1>
+                <div class="contact-bar">
+                    <span>📍 Greater Noida, India</span>
+                    <span>|</span>
+                    <a href="mailto:mayanksr2728@gmail.com">mayanksr2728@gmail.com</a>
+                    <span>|</span>
+                    <a href="mailto:mayanksingh@my.uopeople.edu">mayanksingh@my.uopeople.edu</a>
+                    <span>|</span>
+                    <a href="https://linkedin.com/in/mayank-singh-medphysics" target="_blank" rel="noopener">linkedin.com/in/mayank-singh-medphysics</a>
+                    <span>|</span>
+                    <a href="https://mayanksr2728.github.io" target="_blank" rel="noopener">mayanksr2728.github.io</a>
+                </div>
+                <div class="typewriter-sub">Computational radiobiology &amp; radiation-response modeling... System: ONLINE</div>
             </header>
 
             <main class="matrix-grid">
                 <section class="hud-card span-3">
-                    <h3>Research Objective & Core Focus</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
-                        Computational radiobiology researcher pioneering multi-omics frameworks to decode radiation-induced DNA damage tracks. Building predictive algorithmic pipelines mapping double-strand breaks (DSBs), spatial dose fractionation dynamics, and radioresistance mutations in cellular matrices.
+                    <h3>Research Interests &amp; Core Focus</h3>
+                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.65;">
+                        Computational radiobiology; radiation-response modeling; validation and uncertainty quantification of prediction models. Dual-degree undergraduate (Computer Science with AI/ML, and Health Sciences) with hands-on experience in cross-platform transcriptomic analysis of acute radiation response and multi-omics data harmonization.
                     </p>
                 </section>
 
                 <section class="hud-card span-2">
-                    <h3>Research Deployments [EXPERIENCE]</h3>
+                    <h3>Academic Credentials [EDUCATION]</h3>
+                    
                     <div class="stream-node">
-                        <div class="node-meta">NODE_01 // RESEARCH // 2026 - PRESENT</div>
-                        <div class="node-header">Bioinformatics Research and Development Working Group 5 @ International Parkinson's and Movement Disorder Society</div>
-                        <div class="node-data">Coordinating with the research wings and contributing to the active ongoing research projects of MDS along with 252 member cohort.</div>
+                        <div class="node-meta">EDU_01 // EXPECTED APR 2030 // JSS UNIVERSITY, NOIDA, INDIA</div>
+                        <div class="node-header">B.Tech., Computer Science &amp; Engineering (AI &amp; ML)</div>
+                        <div class="node-data">
+                            <ul>
+                                <li>IEEE Contributing Branch and University Research Group Representative (hosted 4 events since 2026) | 2026 – Present</li>
+                                <li>Managing Lead of JAXCOM Society (won 6 hackathons and computing competitions) | 2026 – Present</li>
+                                <li>University Football and Futsal Player — Left Mid &amp; Left Forward (won 2 state championships) | 2026 – Present</li>
+                            </ul>
+                        </div>
                     </div>
+
                     <div class="stream-node">
-                        <div class="node-meta">NODE_02 // RESEARCH // 2026 - PRESENT</div>
-                        <div class="node-header">Multi-Omics Analysis Working Group @ National Aeronautics and Space Administration (NASA)</div>
-                        <div class="node-data">NASA Genelab contributing member.</div>
+                        <div class="node-meta">EDU_02 // EXPECTED MAY 2027 // UNIVERSITY OF THE PEOPLE</div>
+                        <div class="node-header">B.S., Health Sciences | GPA: 3.78 / 4.0 (Recent)</div>
+                        <div class="node-data">
+                            <ul>
+                                <li>5 Consecutive Dean’s List Awards and 1 President’s List Award | 2025 – Present</li>
+                                <li>Acquired computational lab and business skills; participated in start-up vendor initiatives | 2025 – Present</li>
+                            </ul>
+                        </div>
                     </div>
-                     <div class="stream-node">
-                        <div class="node-meta">NODE_03 // RESEARCH // 2025 - PRESENT</div>
-                        <div class="node-header">Ad Hoc Reviewer @ AlQalam Journal of Medical and Applied Sciences (AJMAS)</div>
-                        <div class="node-data">Reviewed academic manuscripts in medical and applied sciences, Evaluated study design, methodology, and scientific clarity, Provided structured feedback to improve research quality and publication standards.</div>
-                    </div>
+
                     <div class="stream-node">
-                        <div class="node-meta">NODE_04 // FOUNDER AND COO // 2026 - PRESENT</div>
-                        <div class="node-header">PROJECT GOLDEN HOUR: An IoT Based Normalized Healthcare facility manager and PPFR Product</div>
-                        <div class="node-data">Engineered an AI assisted, IoT based automated tools for healthcare facilities which actively maintains the HMIS (Hospital Management System) and provides real time data without requirement of external network</div>
+                        <div class="node-meta">EDU_03 // EXPECTED FEB 2027 // JOHNS HOPKINS UNIVERSITY (ONLINE)</div>
+                        <div class="node-header">Genomic Data Science Specialization [94%]</div>
+                        <div class="node-data">
+                            <ul>
+                                <li>Developed hands-on experience in computational data handling, R-script workflows, and Python engagement | 2026 – Present</li>
+                            </ul>
+                        </div>
                     </div>
+
                     <div class="stream-node">
-                        <div class="node-meta">NODE_05 // RESEARCH // 2026 - PRESENT</div>
-                        <div class="node-header">Computational Biology Researcher @ DextroRES Group </div>
-                        <div class="node-data">Actively involved in ongoing research projects of DRES and participating in international conferences</div>
+                        <div class="node-meta">EDU_04 // COMPLETED 2024 // NEW SRI CHAITANYA PU COLLEGE, BALLARI</div>
+                        <div class="node-header">Senior Secondary Schooling, Science (PCMB) | 3.3 GPA</div>
+                        <div class="node-data">
+                            <ul>
+                                <li>Aced Biology in Grade 11 — Top Ranker across the entire PUC Franchise (99/100) | 2023 – 2024</li>
+                                <li>Selected for the institutional competitive batch (Super-10) throughout senior secondary schooling | 2022 – 2024</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="stream-node">
+                        <div class="node-meta">EDU_05 // COMPLETED 2022 // KENDRIYA VIDYALAYA SECTOR 8, RK PURAM, NEW DELHI</div>
+                        <div class="node-header">Secondary Schooling, Science | 3.64 GPA</div>
                     </div>
                 </section>
 
                 <section class="hud-card">
-                    <h3>Bioinformatics & Tech Stack</h3>
+                    <h3>Bioinformatics &amp; Tech Stack</h3>
+                    
+                    <div class="skill-group-label">Languages &amp; Tools</div>
                     <div class="chip-stack">
-                        <div class="chip-badge">R // Bioconductor</div>
-                        <div class="chip-badge">Python (SciPy/Scikit)</div>
-                        <div class="chip-badge">Nextflow Pipelines</div>
+                        <div class="chip-badge">Python (pandas, scikit-learn, XGBoost)</div>
+                        <div class="chip-badge">R (Bioconductor)</div>
+                        <div class="chip-badge">Bash / Linux</div>
+                        <div class="chip-badge">Git</div>
+                        <div class="chip-badge">C / C++</div>
+                    </div>
+
+                    <div class="skill-group-label">Analytical Methods</div>
+                    <div class="chip-stack">
+                        <div class="chip-badge">LASSO &amp; Gradient Boosting</div>
+                        <div class="chip-badge">Cross-Cohort Validation</div>
+                        <div class="chip-badge">Uncertainty Quantification</div>
+                        <div class="chip-badge">Multi-Omics (RNA-seq, Mutation, Methylation, CNV)</div>
+                        <div class="chip-badge">TCGA Data Harmonization</div>
+                    </div>
+
+                    <div class="skill-group-label">Languages Spoken</div>
+                    <div class="chip-stack">
+                        <div class="chip-badge">English</div>
+                        <div class="chip-badge">Hindi</div>
+                        <div class="chip-badge">Kannada</div>
+                        <div class="chip-badge">Telugu</div>
                     </div>
                 </section>
             </main>
         </div>
 
-        <!-- PAGE 2: PROJECTS AND RESEARCH -->
+        <!-- PAGE 2: RESEARCH OUTPUTS & PROJECTS -->
         <div id="projects-view" class="page-view">
             <header class="terminal-header">
-                <h1 class="matrix-title">PROJECTS AND RESEARCH</h1>
-                <div class="typewriter-sub">Querying active bioinformatics codebases... Status: SECURE</div>
+                <h1 class="matrix-title">RESEARCH OUTPUTS &amp; PROJECTS</h1>
+                <div class="typewriter-sub">Querying peer-reviewed manuscripts &amp; active pipelines... Status: SECURE</div>
             </header>
             <main class="matrix-grid">
-                <section class="hud-card span-3">
-                    <h3>Active Research Repositories</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) Multi-omics pipelines and computational biology frameworks running under cryptographic protocols.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) Radiation-Induced DNA Damage and Carcinogenesis: Mechanistic Analysis of Genomic Instability.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) NeurIPS and ICML: TE-State Project: Single-Cell Benchmark and Representation.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 4) The Radiogenomic Transposable Element Derepression Project.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 5) Radiological Activation and Computational Profiling of Transposable Elements.</p>
-                </section>
                 
                 <section class="hud-card span-3">
-                    <h3>Research Publications</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) A Cross-Cohort Robust, p53-Dependent Transcriptomic Signature of Acute Radiation Response - 2026 IEEE Massachusetts Institute of Technology Undergraduate Research Technology Conference (MIT-URTC)</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) Simpler Is Better: A 4-Gene Blood Test Matches Complex Machine Learning for Radiation Emergency Triage  - 2026 World Congress on Undergraduate Research (WCUR 2027)</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) AI-Driven Multi-omics in Lung, Prostate and Neuro-oncology: Integrating Genomics, Transcriptomics and Proteomics for Precision Cancer Care - CRC Press - Taylor and Francis Group</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 4) Algal Bioactives from Nuclear Exclusion Zones: Antioxidant Defense, Anticancer Mechanisms, and Therapeutic Potential </p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 5) Systematic Review: Next-Generation EGFR/ALK inhibitors in NSCLC </p>
+                    <h3>Published or Accepted Outputs</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">PUB_01 // SOLO AUTHOR // PROCEEDINGS &amp; EXTENDED ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                        <div class="node-header">A Cross-Cohort Robust, p53-Dependent Transcriptomic Signature of Acute Radiation Response</div>
+                        <div class="node-data">M. Singh — MIT Undergraduate Research Technology Conference 2026 (Proceedings, IEEE Xplore); Extended Abstract, Sigma Xi International Forum of Research Excellence 2026.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PUB_02 // CO-AUTHORED // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                        <div class="node-header">Simpler Is Better: A 4-Gene Blood Test Matches Complex Machine Learning for Radiation Emergency Triage</div>
+                        <div class="node-data">M. Singh, K. Banerjee — World Congress on Undergraduate Research 2027, Abu Dhabi.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PUB_03 // SOLO AUTHOR // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                        <div class="node-header">Biophysical Coupling of Track-Structure Radiolysis to Damage-Induced Chromatin Compartmentalisation in Acute Radiation Syndrome</div>
+                        <div class="node-data">M. Singh — APS Global Physics Summit 2027.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PUB_04 // SOLO AUTHOR // BOOK CHAPTER (EXPECTED JAN 2027) <span class="status-tag">ACCEPTED</span></div>
+                        <div class="node-header">AI-Driven Multi-omics in Lung, Prostate and Neuro-oncology</div>
+                        <div class="node-data">M. Singh — In: <em>Smart Biology: AI in Proteomics</em>, CRC Press – Taylor &amp; Francis Group.</div>
+                    </div>
                 </section>
 
                 <section class="hud-card span-3">
-                    <h3>Research Conferences, Symposiums and Presentation</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) 2026 IEEE MIT Undergraduate Research Technical Conference, MIT, US</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) 2026 World Congres on Undergraduate Research, Zayed University, Dubai, UAE</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) 2026 Sigma Xi, International Forum of Research Excellence, Cornell Univeristy, US</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 4) 2026 International Research Competition for Young Scientists, Bali, Indonesia </p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 5) 2026 Precision in Practice: A Functional Medicine Workshop, NIH, US </p>
+                    <h3>Under Review &amp; In Preparation</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">SUB_01 // CO-AUTHORED // RECOMB 2027 <span class="status-tag review">UNDER REVIEW</span></div>
+                        <div class="node-header">High Discrimination Masks Uncertainty Quantification Collapse in Cross-Platform Transcriptomic Transfer: A Formal Bound and Benchmark</div>
+                        <div class="node-data">M. Singh, K. Banerjee — Submitted to RECOMB 2027.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">SUB_02 // ICRR-2027 <span class="status-tag review">UNDER REVIEW</span></div>
+                        <div class="node-header">Calibrated cross-platform transcriptomic domain alignment for emergency biodosimetry triage</div>
+                        <div class="node-data">Submitted to International Congress of Radiation Research (ICRR-2027).</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PREP_01 // PROSPERO CRD420251137501 <span class="status-tag review">IN PREPARATION</span></div>
+                        <div class="node-header">Systematic review: next-generation EGFR/ALK inhibitors in NSCLC</div>
+                        <div class="node-data">Registered systematic review protocol (PROSPERO ID: CRD420251137501), currently in manuscript preparation.</div>
+                    </div>
                 </section>
-                
-                 <section class="hud-card span-3">
-                    <h3>Ongoing Projects</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) NeurIPS 2027 and RECOMB 2027L: TE-State Project: Single-Cell Benchmark and Representation</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) The Radiogenomic Transposable Element Derepression Project</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) Synthesizing Biota Dosimetry: Ellipsoidal Versus Voxelized Geometric Models</p>
+
+                <section class="hud-card span-3">
+                    <h3>Selected Research &amp; Engineering Projects</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">PROJ_01 // 2025 // LEAD, BIOINFORMATICS PIPELINE</div>
+                        <div class="node-header">Radiation-Induced DNA Damage and Carcinogenesis</div>
+                        <div class="node-data">Developed computational bioinformatics pipeline investigating radiation-induced genomic instability and double-strand break (DSB) repair mechanisms.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PROJ_02 // 2026 – PRESENT // LEAD, PIPELINE &amp; MAPPING</div>
+                        <div class="node-header">Multi-Omics of Ovarian Cancer (TCGA)</div>
+                        <div class="node-data">Leading multi-omics data harmonization and analytical mapping across somatic mutation, RNA-seq, and DNA methylation cohorts in TCGA ovarian cancer datasets.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">PROJ_03 // 2026 // PROJECT LEAD &amp; DATA ANALYST (NASA SPACE APPS CHALLENGE)</div>
+                        <div class="node-header">Project Bio-Tesseract</div>
+                        <div class="node-data">Architected a health monitoring and telemetry analytics system engineered for extreme environments as part of the NASA Space Apps Challenge.</div>
+                    </div>
                 </section>
+
             </main>
         </div>
 
-        <!-- PAGE 3: EXPERIENCE -->
+        <!-- PAGE 3: EXPERIENCE & LAB PREPARATION -->
         <div id="experience-view" class="page-view">
             <header class="terminal-header">
-                <h1 class="matrix-title">EXPERIENCE LOGS</h1>
-                <div class="typewriter-sub">Accessing professional deployment history... Status: SECURE</div>
+                <h1 class="matrix-title">EXPERIENCE &amp; LAB PREPARATION</h1>
+                <div class="typewriter-sub">Accessing research service, ventures &amp; wet/dry lab logs... Status: SECURE</div>
             </header>
             <main class="matrix-grid">
+                
                 <section class="hud-card span-3">
-                    <h3>Professional Timeline</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) Research Working Group: DextroRES Computational Biology and Gene Modelling </p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) Research Working Group: International Parkinson's and Movement Disorder Society</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) University of the People International Wing of CS Research </p>
+                    <h3>Experience &amp; Academic Service</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">EXP_01 // AUG 2025 – PRESENT // NOIDA, INDIA</div>
+                        <div class="node-header">Founder and Lead @ VarchasX</div>
+                        <div class="node-data">Health-technology venture; solo developer of <strong>Project Golden Hour</strong>, a real-time patient-occupancy monitoring system designed for hospitals and ambulance fleets.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">EXP_02 // PRESENT // INTERNATIONAL RESEARCH CONSORTIUM</div>
+                        <div class="node-header">Contributing Research Member, Working Group 5 @ International Parkinson and Movement Disorder Society</div>
+                        <div class="node-data">Providing research coordination and protocol optimization support within Working Group 5.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">EXP_03 // PRESENT // PEER REVIEW</div>
+                        <div class="node-header">Ad Hoc Reviewer Trainee @ AlQalam Journal of Medical and Applied Sciences</div>
+                        <div class="node-data">Reviewed submitted manuscripts for methodological clarity, structural rigor, and scientific relevance, delivering detailed peer-review feedback.</div>
+                    </div>
                 </section>
 
-                  <section class="hud-card span-3">
-                    <h3>Professional Memberships</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) Royal Microscopical Society</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) American Association of Cancer Research</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) International Parkinson's and Movement Disorder Society</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 4) IEEE Global Community</p>
+                <section class="hud-card span-3">
+                    <h3>Technical &amp; Laboratory Preparation</h3>
+                    
+                    <div class="stream-node">
+                        <div class="node-meta">LAB_01 // B.TECH. IN COMPUTER SCIENCE (AI &amp; ML) // JSS UNIVERSITY</div>
+                        <div class="node-header">Computing &amp; Engineering Lab Foundations (International Conference Participant)</div>
+                        <div class="node-data">
+                            <ul>
+                                <li><strong>[COMPUTER SCIENCE / AI &amp; ML]</strong> C/C++ programming, data structures, digital logic, circuit testing, CAD, and applied physical-chemical analysis.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="stream-node">
+                        <div class="node-meta">LAB_02 // B.S. IN HEALTH SCIENCES // UNIVERSITY OF THE PEOPLE</div>
+                        <div class="node-header">Biomedical &amp; Computational Health Lab Skills (International Conference Participant)</div>
+                        <div class="node-data">
+                            <ul>
+                                <li><strong>[HEALTH SCIENCE / BIOLOGY]</strong> Experimental design, biochemical assay analysis, membrane and enzyme modeling, gene expression simulation, and scientific reporting.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="stream-node">
+                        <div class="node-meta">LAB_03 // SENIOR SECONDARY LABORATORY // 6+ STATE-LEVEL &amp; VIRTUAL SYMPOSIUMS</div>
+                        <div class="node-header">Multidisciplinary Wet-Lab &amp; Instrumentation Training</div>
+                        <div class="node-data">
+                            <ul>
+                                <li><strong>[BIOLOGY]</strong> Microscopy, DNA extraction, histology, ecological sampling, genetic pedigree analysis, and specimen identification.</li>
+                                <li><strong>[CHEMISTRY]</strong> Volumetric titration, qualitative salt and functional group analysis, chromatography, colloid preparation, reaction kinetics, calorimetry, and food testing.</li>
+                                <li><strong>[PHYSICS]</strong> Precision metrology, DC circuit and resistance analysis, galvanometer calibration, acoustic resonance, geometrical optics, and semiconductor diode characterization.</li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </section>
             </main>
         </div>
 
-        <!-- PAGE 4: MOMENTO AND GRANTS -->
+        <!-- PAGE 4: TRAINING AND HONORS -->
         <div id="grants-view" class="page-view">
             <header class="terminal-header">
-                <h1 class="matrix-title">MOMENTO AND GRANTS</h1>
-                <div class="typewriter-sub">Retrieving funding and fellowship metadata... Status: SECURE</div>
+                <h1 class="matrix-title">TRAINING, GRANTS &amp; HONORS</h1>
+                <div class="typewriter-sub">Retrieving research funding, certifications &amp; competition records... Status: SECURE</div>
             </header>
             <main class="matrix-grid">
+                
                 <section class="hud-card span-3">
-                    <h3>Fellowships & Memberships</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 1) Institutional Research Grant - 55,000/- for MIT Undergraduate Conference 2026 @ JSS University.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 2) Academic Fellowship and Permanent Membership of ROYAL MICROSCOPICAL SOCIETY @ RMS.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 3) Research Assistanceship IPMDS @ IPaMDS.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 4) Life Member of American Association for Cancer Research @ AACR.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 5) (×4) Dean's list for academic excellence - Term 1,3,4,5 @ University of the People.</p>
-                    <p style="color: #cbd5e1; font-size: 0.95rem;"> 6) President's list for academic excellence - Term 2 @ University of the People.</p>
+                    <h3>Research Grants &amp; Certifications</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">GRANT_01 // JSS UNIVERSITY, NOIDA</div>
+                        <div class="node-header">Research Financial Assistance (Research Grant) — ₹40,000 INR</div>
+                        <div class="node-data">Institutional research grant awarded by JSS University.</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">GRANT_02 // JSS MAHAVIDYAPEETHA, MYSORE</div>
+                        <div class="node-header">Research Financial Assistance (Research Grant)</div>
+                        <div class="node-data">Institutional research financial assistance awarded by JSS Mahavidyapeetha, Mysore (Amount Undisclosed).</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">CERT_01 // 2025 – 2028 // NIDA CLINICAL TRIALS NETWORK</div>
+                        <div class="node-header">Good Clinical Practice (GCP) Certification</div>
+                        <div class="node-data">Certified in clinical trial ethics, protocol compliance, and human subjects research standards via NIDA Clinical Trials Network.</div>
+                    </div>
                 </section>
+
+                <section class="hud-card span-3">
+                    <h3>Competitions &amp; Academic Honors</h3>
+                    <div class="stream-node">
+                        <div class="node-meta">HONOR_01 // 2026 // JSS UNIVERSITY, NOIDA</div>
+                        <div class="node-header">Winner — IEEE Day National Hackathon 2026</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">HONOR_02 // GLOBAL &amp; NATIONAL RANKING // SOLO (TEAM PERSEVERANCE)</div>
+                        <div class="node-header">Global Rank 1230 &amp; National Rank 121 — IEEEXtreme Global Programming Competition</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">HONOR_03 // NATIONAL HACKATHON</div>
+                        <div class="node-header">Second Runner-Up — HackCBS 9.0</div>
+                    </div>
+                    <div class="stream-node">
+                        <div class="node-meta">HONOR_04 // 2025 – PRESENT // UNIVERSITY OF THE PEOPLE</div>
+                        <div class="node-header">5 Consecutive Dean’s List Awards &amp; 1 President’s List Award</div>
+                    </div>
+                </section>
+
             </main>
         </div>
 
@@ -427,7 +651,7 @@
                 <img src="288006870.jpg" alt="Mayank Singh" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block;">
             </div>
             <div style="font-size: 0.8rem; color: rgba(168, 85, 247, 0.8); margin-top: 10px; letter-spacing: 2px;">
-                OPERATOR // MAYANK SINGH
+                OPERATOR // MAYANK SINGH // GREATER NOIDA, INDIA
             </div>
         </footer>
 
@@ -605,7 +829,7 @@
                 if (binaryDrops[i] * fontSizeBinary > matrixCanvas.height && Math.random() > 0.975) {
                     binaryDrops[i] = 0;
                 }
-                    binaryDrops[i]++;
+                binaryDrops[i]++;
             }
         }
         setInterval(drawMatrixRain, 33);
