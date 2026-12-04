@@ -1,27 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mayank Singh // Digital Portfolio</title>
+    <title>Mayank Singh // Computational Radiobiology & Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        forest: '#082418',
+                        obsidian: '#050a08',
+                        card: '#0b1712',
+                        emeraldNeon: '#10b981',
+                        mintNeon: '#34d399',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Base Setup & Reset */
+        /* =========================================================
+           GLOBAL & LANDING PAGE STYLES
+           ========================================================= */
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
         body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #03050d; /* Ultra deep space void */
-            color: #10b981; /* Toxic Emerald Green */
-            padding: 40px 20px;
+            background-color: #050a08;
+            color: #e2e8f0;
+            font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
-            position: relative;
-            perspective: 1400px; /* Establishes immersive 3D depth field */
+            margin: 0;
         }
 
-        /* Canvas Layers */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(52, 211, 153, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 0%, #0d3b27 0%, #082418 55%, #050a08 100%);
+        }
+
+        .surface-card {
+            background: rgba(16, 46, 33, 0.28);
+            border: 1px solid rgba(52, 211, 153, 0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .surface-card:hover {
+            border-color: #10b981;
+            background: rgba(16, 46, 33, 0.45);
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 9px;
+            height: 1.15em;
+            background-color: #34d399;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050a08;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #103827;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* =========================================================
+           LEGACY 3D RADIATION GENOMICS HUD DOSSIER STYLES (SCOPED)
+           ========================================================= */
+        #hud-dossier-mode {
+            display: none;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #03050d;
+            color: #10b981;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            perspective: 1400px;
+        }
+        #hud-dossier-mode.active-mode {
+            display: block;
+            animation: hudFadeIn 0.45s ease-out;
+        }
+        @keyframes hudFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         #canvas-container-dna, #canvas-container-binary, #canvas-container-atgc, #canvas-container-bacteria {
             position: fixed;
             top: 0;
@@ -40,15 +134,14 @@
             opacity: 0.85;
         }
 
-        /* Glass HUD Blueprint Frame Layer with 3D Transform Support */
         .hud-wrapper {
             position: relative;
-            z-index: 2; /* Sits cleanly above the background layers */
+            z-index: 2;
             max-width: 1200px;
             margin: 0 auto;
-            border: 1px solid rgba(168, 85, 247, 0.35); /* Soft Radiation Purple Border */
+            border: 1px solid rgba(168, 85, 247, 0.35);
             border-radius: 12px;
-            background: rgba(3, 5, 13, 0.7); /* Dark backing for contrast */
+            background: rgba(3, 5, 13, 0.72);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             padding: 35px;
@@ -58,13 +151,12 @@
             will-change: transform;
         }
 
-        /* Terminal Navigation Bar */
         .terminal-nav {
             display: flex;
             gap: 12px;
             margin-bottom: 25px;
             flex-wrap: wrap;
-            transform: translateZ(25px); /* Elevates nav forward in 3D */
+            transform: translateZ(25px);
         }
         .nav-btn {
             background: rgba(168, 85, 247, 0.08);
@@ -86,8 +178,13 @@
             text-shadow: 0 0 8px #10b981;
             box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
         }
+        .nav-btn.return-btn {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #34d399;
+            margin-left: auto;
+        }
 
-        /* Page View Switching Container */
         .page-view {
             display: none;
             transform-style: preserve-3d;
@@ -96,13 +193,11 @@
             display: block;
             animation: fadeIn 0.4s ease-in-out;
         }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px) translateZ(0px); }
             to { opacity: 1; transform: translateY(0) translateZ(0px); }
         }
 
-        /* Terminal Boot Screen Header */
         .terminal-header {
             background: rgba(6, 8, 16, 0.75);
             border: 1px solid rgba(168, 85, 247, 0.35);
@@ -110,7 +205,7 @@
             border-radius: 8px;
             margin-bottom: 30px;
             position: relative;
-            transform: translateZ(35px); /* Pops the header forward in 3D */
+            transform: translateZ(35px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
         }
         .terminal-header::before {
@@ -126,9 +221,10 @@
         }
         .matrix-title {
             font-size: 2rem;
-            color: #a855f7; 
+            color: #a855f7;
             text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
             margin-bottom: 10px;
+            font-weight: bold;
         }
         .contact-bar {
             font-size: 0.85rem;
@@ -154,8 +250,16 @@
             white-space: nowrap;
             overflow: hidden;
             border-right: 2px solid #10b981;
-            animation: typing 4s steps(55, end), blink .75s step-end infinite;
+            animation: typing 4s steps(55, end), blinkCursor .75s step-end infinite;
             max-width: fit-content;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: #10b981 }
         }
         @media (max-width: 768px) {
             .typewriter-sub {
@@ -166,9 +270,11 @@
             .matrix-title {
                 font-size: 1.5rem;
             }
+            .nav-btn.return-btn {
+                margin-left: 0;
+            }
         }
 
-        /* Matrix Data Main Dashboard Layout */
         .matrix-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -182,14 +288,13 @@
         .span-2 { grid-column: span 2; }
         @media (max-width: 900px) { .span-2, .span-3 { grid-column: span 1; } }
 
-        /* High Tech Submodule Cards with 3D Depth */
         .hud-card {
             background: rgba(10, 8, 20, 0.8);
             border: 1px solid rgba(168, 85, 247, 0.25);
             border-radius: 8px;
             padding: 25px;
             position: relative;
-            transform: translateZ(20px); /* Gives each card physical depth */
+            transform: translateZ(20px);
             transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
@@ -198,7 +303,7 @@
             border-color: #a855f7;
             background: rgba(16, 12, 30, 0.95);
             box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3);
-            transform: translateZ(45px) scale(1.01); /* Pops forward dramatically on hover */
+            transform: translateZ(45px) scale(1.01);
         }
         .hud-card h3 {
             font-size: 1.1rem;
@@ -210,6 +315,7 @@
             align-items: center;
             border-bottom: 1px solid rgba(168, 85, 247, 0.2);
             padding-bottom: 8px;
+            font-weight: bold;
         }
         .hud-card h3::after {
             content: "[LOGGED]";
@@ -217,7 +323,6 @@
             color: #10b981;
         }
 
-        /* Diagnostic Timeline Stream */
         .stream-node {
             border-left: 2px dashed rgba(16, 185, 129, 0.3);
             padding-left: 20px;
@@ -254,12 +359,12 @@
             margin-top: 6px;
             padding-left: 18px;
             color: #cbd5e1;
+            list-style-type: disc;
         }
         .node-data li {
             margin-bottom: 4px;
         }
 
-        /* Glowing Capability Badges */
         .skill-group-label {
             font-size: 0.78rem;
             color: #10b981;
@@ -292,7 +397,6 @@
             text-shadow: 0 0 8px #10b981;
         }
 
-        /* Status Tag Pill */
         .status-tag {
             display: inline-block;
             font-size: 0.72rem;
@@ -309,365 +413,1035 @@
             border-color: rgba(168, 85, 247, 0.35);
             color: #c084fc;
         }
-
-        /* Animations */
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink {
-            from, to { border-color: transparent }
-            50% { border-color: #10b981 }
-        }
     </style>
 </head>
-<body>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-emerald-500 selection:text-obsidian">
 
-    <!-- Canvas Containers -->
-    <div id="canvas-container-dna" class="active-bg"></div>
-    <div id="canvas-container-binary">
-        <canvas id="matrix-canvas"></canvas>
-    </div>
-    <div id="canvas-container-atgc">
-        <canvas id="atgc-canvas"></canvas>
-    </div>
-    <div id="canvas-container-bacteria">
-        <canvas id="bacteria-canvas"></canvas>
-    </div>
+    <!-- =====================================================================
+         MODE 1: MODERN HACKER / BUILDER LANDING PAGE
+         ===================================================================== -->
+    <div id="landing-mode">
 
-    <div class="hud-wrapper">
+        <!-- 1. Minimal Top Navbar -->
+        <nav class="sticky top-0 z-50 border-b border-emerald-400/15 bg-[#082418]/85 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+                <a href="#" class="text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
+                    <span class="font-bold">MAYANK</span><span class="font-mono italic text-mintNeon font-normal">//SINGH</span>
+                </a>
 
-        <!-- Terminal Navigation Bar -->
-        <nav class="terminal-nav">
-            <button class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRODUCTION &amp; EDUCATION]</button>
-            <button class="nav-btn" onclick="switchView('projects-view', this)">[02 // RESEARCH &amp; PROJECTS]</button>
-            <button class="nav-btn" onclick="switchView('experience-view', this)">[03 // EXPERIENCE &amp; LABS]</button>
-            <button class="nav-btn" onclick="switchView('grants-view', this)">[04 // TRAINING &amp; HONORS]</button>
+                <div class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider text-slate-300">
+                    <a href="#showcase" class="hover:text-mintNeon transition-colors">Showcase</a>
+                    <a href="#about" class="hover:text-mintNeon transition-colors">Terminal</a>
+                    <a href="#pillars" class="hover:text-mintNeon transition-colors">Focus</a>
+                    <a href="#wins" class="hover:text-mintNeon transition-colors">Wins &amp; Papers</a>
+                    <button onclick="openHudDossier('home-view')" class="text-mintNeon hover:underline cursor-pointer">Full Dossier ↗</button>
+                </div>
+
+                <div class="flex items-center gap-2 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-mintNeon animate-pulse"></span>
+                    <span>TERMINAL ONLINE</span>
+                </div>
+            </div>
         </nav>
 
-        <!-- PAGE 1: INTRODUCTION & EDUCATION -->
-        <div id="home-view" class="page-view active-view">
-            <header class="terminal-header">
-                <h1 class="matrix-title">MAYANK SINGH | JSS UNIVERSITY | UoPEOPLE (3.78 GPA)</h1>
-                <div class="contact-bar">
-                    <span>📍 Greater Noida, India</span>
-                    <span>|</span>
-                    <a href="mailto:mayanksr2728@gmail.com">mayanksr2728@gmail.com</a>
-                    <span>|</span>
-                    <a href="mailto:mayanksingh@my.uopeople.edu">mayanksingh@my.uopeople.edu</a>
-                    <span>|</span>
-                    <a href="https://linkedin.com/in/mayank-singh-medphysics" target="_blank" rel="noopener">linkedin.com/in/mayank-singh-medphysics</a>
-                    <span>|</span>
-                    <a href="https://mayanksr2728.github.io" target="_blank" rel="noopener">mayanksr2728.github.io</a>
-                </div>
-                <div class="typewriter-sub">Computational radiobiology &amp; radiation-response modeling... System: ONLINE</div>
-            </header>
-
-            <main class="matrix-grid">
-                <section class="hud-card span-3">
-                    <h3>Research Interests &amp; Core Focus</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.65;">
-                        Computational radiobiology; radiation-response modeling; validation and uncertainty quantification of prediction models. Dual-degree undergraduate (Computer Science with AI/ML, and Health Sciences) with hands-on experience in cross-platform transcriptomic analysis of acute radiation response and multi-omics data harmonization.
+        <!-- 2. Hero Section (Deep Forest Green #082418 -> #050a08) -->
+        <header class="hero-gradient bg-grid-pattern relative pt-20 pb-28 sm:pt-28 sm:pb-36 border-b border-emerald-400/10">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-4xl">
+                    <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-mintNeon mb-5">
+                        *COMPUTATIONAL RADIOBIOLOGY &amp; COMPETITIVE BUILDER*
                     </p>
-                </section>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.06] mb-6">
+                        Late-night hackathons, radiation genomics &amp; shipping real software.
+                    </h1>
+                    <p class="text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed mb-10">
+                        Dual-degree undergraduate at <span class="text-white font-medium">JSS University</span> (B.Tech CS — AI &amp; ML) and <span class="text-white font-medium">University of the People</span> (B.S. Health Sciences, 3.78 GPA). Building cross-platform transcriptomic models, clinical telemetry systems, and winning national hackathons.
+                    </p>
 
-                <section class="hud-card span-2">
-                    <h3>Academic Credentials [EDUCATION]</h3>
-                    
-                    <div class="stream-node">
-                        <div class="node-meta">EDU_01 // EXPECTED APR 2030 // JSS UNIVERSITY, NOIDA, INDIA</div>
-                        <div class="node-header">B.Tech., Computer Science &amp; Engineering (AI &amp; ML)</div>
-                        <div class="node-data">
-                            <ul>
-                                <li>IEEE Contributing Branch and University Research Group Representative (hosted 4 events since 2026) | 2026 – Present</li>
-                                <li>Managing Lead of JAXCOM Society (won 6 hackathons and computing competitions) | 2026 – Present</li>
-                                <li>University Football and Futsal Player — Left Mid &amp; Left Forward (won 2 state championships) | 2026 – Present</li>
-                            </ul>
-                        </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#showcase" class="inline-flex items-center gap-2 bg-emeraldNeon hover:bg-mintNeon text-obsidian font-mono font-bold text-sm px-6 py-3.5 rounded-lg transition-all shadow-[0_0_25px_rgba(16,185,129,0.3)]">
+                            <span>Step inside</span>
+                            <span>↘</span>
+                        </a>
+                        <button onclick="openHudDossier('home-view')" class="inline-flex items-center gap-2 border border-emerald-400/35 hover:border-mintNeon text-mintNeon hover:bg-emerald-950/60 font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/30 cursor-pointer">
+                            <span>Open Full 3D Research Dossier</span>
+                            <span>→</span>
+                        </button>
                     </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">EDU_02 // EXPECTED MAY 2027 // UNIVERSITY OF THE PEOPLE</div>
-                        <div class="node-header">B.S., Health Sciences | GPA: 3.78 / 4.0 (Recent)</div>
-                        <div class="node-data">
-                            <ul>
-                                <li>5 Consecutive Dean’s List Awards and 1 President’s List Award | 2025 – Present</li>
-                                <li>Acquired computational lab and business skills; participated in start-up vendor initiatives | 2025 – Present</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">EDU_03 // EXPECTED FEB 2027 // JOHNS HOPKINS UNIVERSITY (ONLINE)</div>
-                        <div class="node-header">Genomic Data Science Specialization [94%]</div>
-                        <div class="node-data">
-                            <ul>
-                                <li>Developed hands-on experience in computational data handling, R-script workflows, and Python engagement | 2026 – Present</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">EDU_04 // COMPLETED 2024 // NEW SRI CHAITANYA PU COLLEGE, BALLARI</div>
-                        <div class="node-header">Senior Secondary Schooling, Science (PCMB) | 3.3 GPA</div>
-                        <div class="node-data">
-                            <ul>
-                                <li>Aced Biology in Grade 11 — Top Ranker across the entire PUC Franchise (99/100) | 2023 – 2024</li>
-                                <li>Selected for the institutional competitive batch (Super-10) throughout senior secondary schooling | 2022 – 2024</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">EDU_05 // COMPLETED 2022 // KENDRIYA VIDYALAYA SECTOR 8, RK PURAM, NEW DELHI</div>
-                        <div class="node-header">Secondary Schooling, Science | 3.64 GPA</div>
-                    </div>
-                </section>
-
-                <section class="hud-card">
-                    <h3>Bioinformatics &amp; Tech Stack</h3>
-                    
-                    <div class="skill-group-label">Languages &amp; Tools</div>
-                    <div class="chip-stack">
-                        <div class="chip-badge">Python (pandas, scikit-learn, XGBoost)</div>
-                        <div class="chip-badge">R (Bioconductor)</div>
-                        <div class="chip-badge">Bash / Linux</div>
-                        <div class="chip-badge">Git</div>
-                        <div class="chip-badge">C / C++</div>
-                    </div>
-
-                    <div class="skill-group-label">Analytical Methods</div>
-                    <div class="chip-stack">
-                        <div class="chip-badge">LASSO &amp; Gradient Boosting</div>
-                        <div class="chip-badge">Cross-Cohort Validation</div>
-                        <div class="chip-badge">Uncertainty Quantification</div>
-                        <div class="chip-badge">Multi-Omics (RNA-seq, Mutation, Methylation, CNV)</div>
-                        <div class="chip-badge">TCGA Data Harmonization</div>
-                    </div>
-
-                    <div class="skill-group-label">Languages Spoken</div>
-                    <div class="chip-stack">
-                        <div class="chip-badge">English</div>
-                        <div class="chip-badge">Hindi</div>
-                        <div class="chip-badge">Kannada</div>
-                        <div class="chip-badge">Telugu</div>
-                    </div>
-                </section>
-            </main>
-        </div>
-
-        <!-- PAGE 2: RESEARCH OUTPUTS & PROJECTS -->
-        <div id="projects-view" class="page-view">
-            <header class="terminal-header">
-                <h1 class="matrix-title">RESEARCH OUTPUTS &amp; PROJECTS</h1>
-                <div class="typewriter-sub">Querying peer-reviewed manuscripts &amp; active pipelines... Status: SECURE</div>
-            </header>
-            <main class="matrix-grid">
-                
-                <section class="hud-card span-3">
-                    <h3>Published or Accepted Outputs</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">PUB_01 // SOLO AUTHOR // PROCEEDINGS &amp; EXTENDED ABSTRACT <span class="status-tag">ACCEPTED</span></div>
-                        <div class="node-header">A Cross-Cohort Robust, p53-Dependent Transcriptomic Signature of Acute Radiation Response</div>
-                        <div class="node-data">M. Singh — MIT Undergraduate Research Technology Conference 2026 (Proceedings, IEEE Xplore); Extended Abstract, Sigma Xi International Forum of Research Excellence 2026.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PUB_02 // CO-AUTHORED // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
-                        <div class="node-header">Simpler Is Better: A 4-Gene Blood Test Matches Complex Machine Learning for Radiation Emergency Triage</div>
-                        <div class="node-data">M. Singh, K. Banerjee — World Congress on Undergraduate Research 2027, Abu Dhabi.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PUB_03 // SOLO AUTHOR // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
-                        <div class="node-header">Biophysical Coupling of Track-Structure Radiolysis to Damage-Induced Chromatin Compartmentalisation in Acute Radiation Syndrome</div>
-                        <div class="node-data">M. Singh — APS Global Physics Summit 2027.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PUB_04 // SOLO AUTHOR // BOOK CHAPTER (EXPECTED JAN 2027) <span class="status-tag">ACCEPTED</span></div>
-                        <div class="node-header">AI-Driven Multi-omics in Lung, Prostate and Neuro-oncology</div>
-                        <div class="node-data">M. Singh — In: <em>Smart Biology: AI in Proteomics</em>, CRC Press – Taylor &amp; Francis Group.</div>
-                    </div>
-                </section>
-
-                <section class="hud-card span-3">
-                    <h3>Under Review &amp; In Preparation</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">SUB_01 // CO-AUTHORED // RECOMB 2027 <span class="status-tag review">UNDER REVIEW</span></div>
-                        <div class="node-header">High Discrimination Masks Uncertainty Quantification Collapse in Cross-Platform Transcriptomic Transfer: A Formal Bound and Benchmark</div>
-                        <div class="node-data">M. Singh, K. Banerjee — Submitted to RECOMB 2027.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">SUB_02 // ICRR-2027 <span class="status-tag review">UNDER REVIEW</span></div>
-                        <div class="node-header">Calibrated cross-platform transcriptomic domain alignment for emergency biodosimetry triage</div>
-                        <div class="node-data">Submitted to International Congress of Radiation Research (ICRR-2027).</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PREP_01 // PROSPERO CRD420251137501 <span class="status-tag review">IN PREPARATION</span></div>
-                        <div class="node-header">Systematic review: next-generation EGFR/ALK inhibitors in NSCLC</div>
-                        <div class="node-data">Registered systematic review protocol (PROSPERO ID: CRD420251137501), currently in manuscript preparation.</div>
-                    </div>
-                </section>
-
-                <section class="hud-card span-3">
-                    <h3>Selected Research &amp; Engineering Projects</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">PROJ_01 // 2025 // LEAD, BIOINFORMATICS PIPELINE</div>
-                        <div class="node-header">Radiation-Induced DNA Damage and Carcinogenesis</div>
-                        <div class="node-data">Developed computational bioinformatics pipeline investigating radiation-induced genomic instability and double-strand break (DSB) repair mechanisms.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PROJ_02 // 2026 – PRESENT // LEAD, PIPELINE &amp; MAPPING</div>
-                        <div class="node-header">Multi-Omics of Ovarian Cancer (TCGA)</div>
-                        <div class="node-data">Leading multi-omics data harmonization and analytical mapping across somatic mutation, RNA-seq, and DNA methylation cohorts in TCGA ovarian cancer datasets.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">PROJ_03 // 2026 // PROJECT LEAD &amp; DATA ANALYST (NASA SPACE APPS CHALLENGE)</div>
-                        <div class="node-header">Project Bio-Tesseract</div>
-                        <div class="node-data">Architected a health monitoring and telemetry analytics system engineered for extreme environments as part of the NASA Space Apps Challenge.</div>
-                    </div>
-                </section>
-
-            </main>
-        </div>
-
-        <!-- PAGE 3: EXPERIENCE & LAB PREPARATION -->
-        <div id="experience-view" class="page-view">
-            <header class="terminal-header">
-                <h1 class="matrix-title">EXPERIENCE &amp; LAB PREPARATION</h1>
-                <div class="typewriter-sub">Accessing research service, ventures &amp; wet/dry lab logs... Status: SECURE</div>
-            </header>
-            <main class="matrix-grid">
-                
-                <section class="hud-card span-3">
-                    <h3>Experience &amp; Academic Service</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">EXP_01 // AUG 2025 – PRESENT // NOIDA, INDIA</div>
-                        <div class="node-header">Founder and Lead @ VarchasX</div>
-                        <div class="node-data">Health-technology venture; solo developer of <strong>Project Golden Hour</strong>, a real-time patient-occupancy monitoring system designed for hospitals and ambulance fleets.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">EXP_02 // PRESENT // INTERNATIONAL RESEARCH CONSORTIUM</div>
-                        <div class="node-header">Contributing Research Member, Working Group 5 @ International Parkinson and Movement Disorder Society</div>
-                        <div class="node-data">Providing research coordination and protocol optimization support within Working Group 5.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">EXP_03 // PRESENT // PEER REVIEW</div>
-                        <div class="node-header">Ad Hoc Reviewer Trainee @ AlQalam Journal of Medical and Applied Sciences</div>
-                        <div class="node-data">Reviewed submitted manuscripts for methodological clarity, structural rigor, and scientific relevance, delivering detailed peer-review feedback.</div>
-                    </div>
-                </section>
-
-                <section class="hud-card span-3">
-                    <h3>Technical &amp; Laboratory Preparation</h3>
-                    
-                    <div class="stream-node">
-                        <div class="node-meta">LAB_01 // B.TECH. IN COMPUTER SCIENCE (AI &amp; ML) // JSS UNIVERSITY</div>
-                        <div class="node-header">Computing &amp; Engineering Lab Foundations (International Conference Participant)</div>
-                        <div class="node-data">
-                            <ul>
-                                <li><strong>[COMPUTER SCIENCE / AI &amp; ML]</strong> C/C++ programming, data structures, digital logic, circuit testing, CAD, and applied physical-chemical analysis.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">LAB_02 // B.S. IN HEALTH SCIENCES // UNIVERSITY OF THE PEOPLE</div>
-                        <div class="node-header">Biomedical &amp; Computational Health Lab Skills (International Conference Participant)</div>
-                        <div class="node-data">
-                            <ul>
-                                <li><strong>[HEALTH SCIENCE / BIOLOGY]</strong> Experimental design, biochemical assay analysis, membrane and enzyme modeling, gene expression simulation, and scientific reporting.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="stream-node">
-                        <div class="node-meta">LAB_03 // SENIOR SECONDARY LABORATORY // 6+ STATE-LEVEL &amp; VIRTUAL SYMPOSIUMS</div>
-                        <div class="node-header">Multidisciplinary Wet-Lab &amp; Instrumentation Training</div>
-                        <div class="node-data">
-                            <ul>
-                                <li><strong>[BIOLOGY]</strong> Microscopy, DNA extraction, histology, ecological sampling, genetic pedigree analysis, and specimen identification.</li>
-                                <li><strong>[CHEMISTRY]</strong> Volumetric titration, qualitative salt and functional group analysis, chromatography, colloid preparation, reaction kinetics, calorimetry, and food testing.</li>
-                                <li><strong>[PHYSICS]</strong> Precision metrology, DC circuit and resistance analysis, galvanometer calibration, acoustic resonance, geometrical optics, and semiconductor diode characterization.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                </section>
-            </main>
-        </div>
-
-        <!-- PAGE 4: TRAINING AND HONORS -->
-        <div id="grants-view" class="page-view">
-            <header class="terminal-header">
-                <h1 class="matrix-title">TRAINING, GRANTS &amp; HONORS</h1>
-                <div class="typewriter-sub">Retrieving research funding, certifications &amp; competition records... Status: SECURE</div>
-            </header>
-            <main class="matrix-grid">
-                
-                <section class="hud-card span-3">
-                    <h3>Research Grants &amp; Certifications</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">GRANT_01 // JSS UNIVERSITY, NOIDA</div>
-                        <div class="node-header">Research Financial Assistance (Research Grant) — ₹40,000 INR</div>
-                        <div class="node-data">Institutional research grant awarded by JSS University.</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">GRANT_02 // JSS MAHAVIDYAPEETHA, MYSORE</div>
-                        <div class="node-header">Research Financial Assistance (Research Grant)</div>
-                        <div class="node-data">Institutional research financial assistance awarded by JSS Mahavidyapeetha, Mysore (Amount Undisclosed).</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">CERT_01 // 2025 – 2028 // NIDA CLINICAL TRIALS NETWORK</div>
-                        <div class="node-header">Good Clinical Practice (GCP) Certification</div>
-                        <div class="node-data">Certified in clinical trial ethics, protocol compliance, and human subjects research standards via NIDA Clinical Trials Network.</div>
-                    </div>
-                </section>
-
-                <section class="hud-card span-3">
-                    <h3>Competitions &amp; Academic Honors</h3>
-                    <div class="stream-node">
-                        <div class="node-meta">HONOR_01 // 2026 // JSS UNIVERSITY, NOIDA</div>
-                        <div class="node-header">Winner — IEEE Day National Hackathon 2026</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">HONOR_02 // GLOBAL &amp; NATIONAL RANKING // SOLO (TEAM PERSEVERANCE)</div>
-                        <div class="node-header">Global Rank 1230 &amp; National Rank 121 — IEEEXtreme Global Programming Competition</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">HONOR_03 // NATIONAL HACKATHON</div>
-                        <div class="node-header">Second Runner-Up — HackCBS 9.0</div>
-                    </div>
-                    <div class="stream-node">
-                        <div class="node-meta">HONOR_04 // 2025 – PRESENT // UNIVERSITY OF THE PEOPLE</div>
-                        <div class="node-header">5 Consecutive Dean’s List Awards &amp; 1 President’s List Award</div>
-                    </div>
-                </section>
-
-            </main>
-        </div>
-
-        <!-- FOOTER: PROFILE IDENTIFIER -->
-        <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(168, 85, 247, 0.25); text-align: center;">
-            <div style="display: inline-block; padding: 4px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); background: rgba(10, 8, 20, 0.8);">
-                <img src="288006870.jpg" alt="Mayank Singh" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block;">
+                </div>
             </div>
-            <div style="font-size: 0.8rem; color: rgba(168, 85, 247, 0.8); margin-top: 10px; letter-spacing: 2px;">
-                OPERATOR // MAYANK SINGH // GREATER NOIDA, INDIA
+        </header>
+
+        <!-- 3. Interactive Showcase & Photo Carousel (#050a08) -->
+        <section id="showcase" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern border-b border-emerald-400/10">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*TERMINAL ONLINE*</p>
+                        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                            We build, break, and ship together.
+                        </h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+                        <span class="px-3 py-1.5 rounded-md bg-card border border-emerald-400/20 text-mintNeon">🏆 National Hackathon Winner</span>
+                        <span class="px-3 py-1.5 rounded-md bg-card border border-emerald-400/20 text-mintNeon">🧬 IEEE &amp; APS Accepted</span>
+                        <span class="px-3 py-1.5 rounded-md bg-card border border-emerald-400/20 text-mintNeon">⚡ Managing Lead @ JAXCOM</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Vanilla JS Carousel -->
+                <div class="surface-card rounded-2xl p-4 sm:p-6">
+                    <div class="relative overflow-hidden rounded-xl bg-obsidian border border-emerald-400/15 aspect-[16/9] sm:aspect-[21/9]">
+                        <img id="carousel-img" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80" alt="Showcase" class="w-full h-full object-cover opacity-80 transition-opacity duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050a08] via-[#050a08]/40 to-transparent"></div>
+                        
+                        <div class="absolute top-4 left-4 font-mono text-xs bg-obsidian/90 border border-emerald-400/30 text-mintNeon px-3 py-1 rounded">
+                            LOG // <span id="carousel-counter">1 / 5</span>
+                        </div>
+
+                        <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div>
+                                <h3 id="carousel-title" class="text-xl sm:text-2xl font-bold text-white mb-1">
+                                    IEEE Day National Hackathon 2026 — 1st Place
+                                </h3>
+                                <p id="carousel-subtitle" class="text-sm sm:text-base text-slate-300 max-w-2xl">
+                                    Built and shipped full-stack clinical triage architecture under sprint constraints at JSS University, Noida.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button id="prev-btn" aria-label="Previous slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-obsidian/90 border border-emerald-400/30 hover:border-mintNeon text-mintNeon transition-colors cursor-pointer">
+                                    ← PREV
+                                </button>
+                                <button id="next-btn" aria-label="Next slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-emeraldNeon hover:bg-mintNeon text-obsidian font-bold transition-colors cursor-pointer">
+                                    NEXT →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="carousel-thumbs" class="grid grid-cols-5 gap-2.5 sm:gap-4 mt-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. About & Simulated Bash Terminal (*WHO WE ARE*) -->
+        <section id="about" class="py-20 sm:py-28 bg-obsidian border-b border-emerald-400/10">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-6">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon">*WHO I AM &amp; WHAT I BUILD*</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                            Bridging computational radiobiology, AI/ML, and rapid systems engineering.
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            Based in Greater Noida, India, I work at the intersection of cross-platform transcriptomic modeling, uncertainty quantification for acute radiation response, and real-time health-tech infrastructure.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            Whether harmonizing multi-omics cohorts from TCGA and NCBI GEO, leading <strong>JAXCOM Society</strong> (6 hackathon &amp; computing wins), or developing <strong>Project Golden Hour</strong> at VarchasX, the rule stays the same: rigorous validation, clean code, zero fluff.
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 font-mono">
+                            <div class="p-3.5 rounded-lg bg-card border border-emerald-400/15">
+                                <div class="text-xl font-bold text-mintNeon">3.78</div>
+                                <div class="text-xs text-slate-400 mt-0.5">UoPeople GPA (5x Dean's)</div>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-card border border-emerald-400/15">
+                                <div class="text-xl font-bold text-mintNeon">#121</div>
+                                <div class="text-xs text-slate-400 mt-0.5">IEEEXtreme National</div>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-card border border-emerald-400/15 col-span-2 sm:col-span-1">
+                                <div class="text-xl font-bold text-mintNeon">4+</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Peer-Reviewed Outputs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Bash Terminal -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-xl overflow-hidden border border-emerald-400/30 bg-[#030705] shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
+                            <div class="bg-[#0b1712] px-4 py-3 border-b border-emerald-400/15 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400">mayank@rad-genomics: ~/portfolio</span>
+                                <span class="font-mono text-[10px] text-mintNeon">bash</span>
+                            </div>
+
+                            <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm space-y-3 max-h-[380px] overflow-y-auto">
+                                <div>
+                                    <div class="text-mintNeon">$ whoami</div>
+                                    <div class="text-slate-200 pl-2">mayank-singh // JSS University (AI &amp; ML) &amp; UoPeople (Health Sciences)</div>
+                                </div>
+                                <div>
+                                    <div class="text-mintNeon">$ cat manifesto.txt</div>
+                                    <div class="text-slate-200 pl-2">Quantify uncertainty. Harmonize multi-omics. Ship fast.</div>
+                                </div>
+                                <div>
+                                    <div class="text-mintNeon">$ ls focus/</div>
+                                    <div class="text-emerald-300 pl-2">radiobiology/  uncertainty-quantification/  tcga-multiomics/  hackathons/</div>
+                                </div>
+                                <div>
+                                    <div class="text-mintNeon">$ git log --oneline -3</div>
+                                    <div class="text-slate-300 pl-2 space-y-1">
+                                        <div><span class="text-amber-300">a8f31c2</span> feat(urtc-2026): publish p53-dependent acute radiation signature</div>
+                                        <div><span class="text-amber-300">7e19b04</span> feat(worldcur): validate 4-gene blood test for biodosimetry triage</div>
+                                        <div><span class="text-amber-300">3c94d11</span> feat(varchasx): deploy Project Golden Hour hospital telemetry</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-5 py-3.5 bg-[#07110d] border-t border-emerald-400/15 font-mono text-xs sm:text-sm">
+                                <form id="terminal-form" class="flex items-center gap-2">
+                                    <span class="text-mintNeon font-bold">$</span>
+                                    <input id="terminal-input" type="text" autocomplete="off" placeholder="Type 'help', 'achievements', 'stack', or 'dossier'..." class="bg-transparent border-none outline-none text-white w-full placeholder:text-slate-600">
+                                    <span class="cursor-blink shrink-0"></span>
+                                </form>
+                                <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-emerald-400/10">
+                                    <span class="text-[11px] text-slate-500 mr-1">Quick run:</span>
+                                    <button type="button" onclick="runDemoCmd('help')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">help</button>
+                                    <button type="button" onclick="runDemoCmd('achievements')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">achievements</button>
+                                    <button type="button" onclick="runDemoCmd('stack')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">stack</button>
+                                    <button type="button" onclick="runDemoCmd('dossier')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">dossier</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Core Pillars Bento Grid (*WHAT WE DO*) -->
+        <section id="pillars" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern border-b border-emerald-400/10">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*CORE PILLARS &amp; RESEARCH DOMAINS*</p>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                        What I build &amp; investigate.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">01 // RADIOBIOLOGY</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Radiation-Response Modeling</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Cross-platform transcriptomic analysis of acute radiation response, p53-dependent gene signatures, and emergency biodosimetry triage panels.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            CDKN1A · BAX · CCNG1 · GADD45A
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">02 // ML RELIABILITY</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Uncertainty Quantification</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Auditing domain shift and calibration collapse when predictive biomarkers transfer across microarray, RNA-seq, and clinical cohorts.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            LASSO · Gradient Boosting · Cross-Cohort Validation
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">03 // BIOINFORMATICS</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Multi-Omics Harmonization</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Integrating somatic mutation, RNA-seq, CNV, and DNA methylation layers across TCGA ovarian, lung, and neuro-oncology cohorts.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            Python · R / Bioconductor · TCGA
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">04 // COMPETITIVE CODING</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Hackathons &amp; Algorithmic Sprint</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Rapid prototyping under 24–36 hour deadlines. Solo Global Rank 1230 (National Rank 121) in IEEEXtreme and 6x competition wins with JAXCOM.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            C / C++ · Python · Bash / Linux
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">05 // HEALTH-TECH SYSTEMS</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Full Stack &amp; Telemetry Engineering</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Founder &amp; Lead at VarchasX building Project Golden Hour—real-time patient-occupancy monitoring for hospitals and ambulance fleets.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            Project Golden Hour · Project Bio-Tesseract
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-xs text-mintNeon mb-3">06 // ACADEMIC SERVICE</div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">Peer Review &amp; Research Leadership</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Contributing Member in MDS Working Group 5, Ad Hoc Reviewer Trainee at AlQalam Journal, and IEEE Research Group Representative.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 mt-6 pt-3 border-t border-emerald-400/10">
+                            GCP Certified · PROSPERO CRD420251137501
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Track Record / Wins & Publications Grid (*OUR TRACK RECORD*) -->
+        <section id="wins" class="py-20 sm:py-28 bg-obsidian border-b border-emerald-400/10">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*TRACK RECORD // PUBLICATIONS &amp; PODIUMS*</p>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                        Verified outputs &amp; competition wins.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">IEEE Xplore</span>
+                                <span class="font-mono text-xs text-slate-400">Solo Author</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">MIT URTC 2026 &amp; Sigma Xi IFoRE</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">Accepted Proceedings &amp; Extended Abstract</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                <em>A Cross-Cohort Robust, p53-Dependent Transcriptomic Signature of Acute Radiation Response.</em>
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>COMPUTATIONAL RADIOBIOLOGY</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">₹40,000 Grant</span>
+                                <span class="font-mono text-xs text-slate-400">1st Place</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">IEEE Day National Hackathon</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">Winner — JSS University, Noida</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                1st place finish plus ₹40,000 INR Institutional Research Financial Assistance Grant awarded by JSS University.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>SYSTEMS &amp; AI</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">Abu Dhabi</span>
+                                <span class="font-mono text-xs text-slate-400">Accepted</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">WorldCUR 2027 &amp; APS Summit</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">Dual International Conference Abstracts</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Accepted abstracts on a 4-Gene Emergency Radiation Triage Blood Test (WorldCUR) and Track-Structure Radiolysis (APS Global Physics Summit).
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>BIODOSIMETRY &amp; BIOPHYSICS</span>
+                            <span>2027</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">CRC Press</span>
+                                <span class="font-mono text-xs text-slate-400">Book Chapter</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">Smart Biology: AI in Proteomics</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">Taylor &amp; Francis Group (Solo Chapter)</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Authored chapter on <em>AI-Driven Multi-omics in Lung, Prostate and Neuro-oncology</em> integrating genomics and proteomics.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>PRECISION ONCOLOGY</span>
+                            <span>2027</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">National Rank 121</span>
+                                <span class="font-mono text-xs text-slate-400">24hr Global CP</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">IEEEXtreme &amp; HackCBS 9.0</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">Global Rank 1230 (Solo) · 2nd Runner-Up</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Competed solo as Team Perseverance in IEEEXtreme and secured 2nd Runner-Up podium at HackCBS 9.0 national hackathon.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>COMPETITIVE PROGRAMMING</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/30 text-mintNeon">Under Review</span>
+                                <span class="font-mono text-xs text-slate-400">RECOMB &amp; ICRR</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">Active Manuscripts &amp; Grants</h3>
+                            <div class="font-mono text-xs text-mintNeon mb-3">RECOMB 2027 · ICRR-2027 · PROSPERO</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Papers under review on cross-platform UQ collapse bounds and emergency biodosimetry alignment, backed by JSS Mahavidyapeetha research funding.
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-500 mt-6 pt-3 border-t border-emerald-400/10 flex justify-between">
+                            <span>ACTIVE PIPELINE</span>
+                            <span>2026–2027</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Move Forward CTA -> Opens Full 3D HUD Dossier + Collaboration Signup -->
+        <section id="connect" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
+
+                <!-- Prominent "Move Forward" Dossier Launcher Card -->
+                <div class="surface-card rounded-2xl p-8 sm:p-12 border-emerald-400/35 relative overflow-hidden">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                        <div class="max-w-2xl">
+                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*MOVE FORWARD // FULL ACADEMIC &amp; LAB ARCHIVE*</p>
+                            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+                                Explore the complete 3D Radiation Genomics Dossier.
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Dive into the interactive 4-module terminal archive featuring full academic credentials, every peer-reviewed manuscript and PROSPERO protocol, wet/dry laboratory logs, grants, and live Three.js DNA &amp; cellular visualizations.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                            <button onclick="openHudDossier('home-view')" class="inline-flex items-center justify-center gap-3 bg-emeraldNeon hover:bg-mintNeon text-obsidian font-mono font-bold text-sm px-7 py-4 rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.35)] cursor-pointer">
+                                <span>MOVE FORWARD: FULL DOSSIER</span>
+                                <span>→</span>
+                            </button>
+                            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                                <button onclick="openHudDossier('projects-view')" class="px-3 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon cursor-pointer">02 // Papers</button>
+                                <button onclick="openHudDossier('experience-view')" class="px-3 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon cursor-pointer">03 // Labs</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Dispatch / Collaboration Form -->
+                <div class="surface-card rounded-2xl p-8 sm:p-10 text-center">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-2">*INITIATE COLLABORATION*</p>
+                    <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
+                        Want to collaborate on research or build together?
+                    </h3>
+                    <p class="text-slate-300 max-w-xl mx-auto mb-6 text-sm leading-relaxed">
+                        Drop your email to receive my CV, one-page computational radiobiology project proposals, or connect for hackathons and multi-omics research.
+                    </p>
+
+                    <!-- Replace handler with Formspree / Web3Forms endpoint if connecting a live inbox -->
+                    <form id="collab-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                        <input 
+                            id="collab-email" 
+                            type="email" 
+                            required 
+                            placeholder="researcher@institution.edu" 
+                            class="flex-1 bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-4 py-3 font-mono text-sm text-white outline-none placeholder:text-slate-500"
+                        >
+                        <button 
+                            type="submit" 
+                            class="bg-emerald-950 hover:bg-emerald-900 border border-mintNeon/50 text-mintNeon font-mono font-bold text-sm px-6 py-3 rounded-lg transition-colors shrink-0 cursor-pointer"
+                        >
+                            Connect ↗
+                        </button>
+                    </form>
+
+                    <div id="form-feedback" class="hidden mt-4 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/30 inline-block px-4 py-2 rounded-md">
+                        ✓ Added to dispatch queue — reach out directly anytime at mayanksr2728@gmail.com
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 8. Footer -->
+        <footer class="border-t border-emerald-400/15 bg-[#030705] py-12">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <img src="288006870.jpg" alt="Mayank Singh" onerror="this.style.display='none'" class="w-11 h-11 rounded-full object-cover border border-mintNeon/50">
+                    <div>
+                        <div class="text-base font-bold text-white tracking-tight">
+                            MAYANK<span class="font-mono italic text-mintNeon font-normal">//SINGH</span>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400">Greater Noida, India · JSS University &amp; UoPeople</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-slate-300">
+                    <a href="mailto:mayanksr2728@gmail.com" class="hover:text-mintNeon transition-colors">mayanksr2728@gmail.com</a>
+                    <a href="mailto:mayanksingh@my.uopeople.edu" class="hover:text-mintNeon transition-colors">Academic Email</a>
+                    <a href="https://github.com/mayanksr2728" target="_blank" rel="noopener" class="hover:text-mintNeon transition-colors">GitHub</a>
+                    <a href="https://linkedin.com/in/mayank-singh-medphysics" target="_blank" rel="noopener" class="hover:text-mintNeon transition-colors">LinkedIn</a>
+                </div>
+            </div>
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t border-emerald-400/10 flex flex-col sm:flex-row justify-between items-center gap-2 font-mono text-[11px] text-slate-500">
+                <span>© 2026 Mayank Singh. Built for GitHub Pages.</span>
+                <span>STATUS: ALL SYSTEMS NOMINAL</span>
             </div>
         </footer>
 
-    </div>
+    </div> <!-- END #landing-mode -->
 
-    <!-- Include Three.js for DNA Rendering -->
+
+    <!-- =====================================================================
+         MODE 2: FULL 3D RADIATION GENOMICS HUD DOSSIER (ALL ORIGINAL DATA)
+         ===================================================================== -->
+    <div id="hud-dossier-mode">
+
+        <!-- Canvas Containers -->
+        <div id="canvas-container-dna" class="active-bg"></div>
+        <div id="canvas-container-binary">
+            <canvas id="matrix-canvas"></canvas>
+        </div>
+        <div id="canvas-container-atgc">
+            <canvas id="atgc-canvas"></canvas>
+        </div>
+        <div id="canvas-container-bacteria">
+            <canvas id="bacteria-canvas"></canvas>
+        </div>
+
+        <div class="hud-wrapper">
+
+            <!-- Terminal Navigation Bar -->
+            <nav class="terminal-nav">
+                <button id="btn-home-view" class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRODUCTION &amp; EDUCATION]</button>
+                <button id="btn-projects-view" class="nav-btn" onclick="switchView('projects-view', this)">[02 // RESEARCH &amp; PROJECTS]</button>
+                <button id="btn-experience-view" class="nav-btn" onclick="switchView('experience-view', this)">[03 // EXPERIENCE &amp; LABS]</button>
+                <button id="btn-grants-view" class="nav-btn" onclick="switchView('grants-view', this)">[04 // TRAINING &amp; HONORS]</button>
+                <button class="nav-btn return-btn" onclick="closeHudDossier()">[← LANDING PAGE]</button>
+            </nav>
+
+            <!-- PAGE 1: INTRODUCTION & EDUCATION -->
+            <div id="home-view" class="page-view active-view">
+                <header class="terminal-header">
+                    <h1 class="matrix-title">MAYANK SINGH | JSS UNIVERSITY | UoPEOPLE (3.78 GPA)</h1>
+                    <div class="contact-bar">
+                        <span>📍 Greater Noida, India</span>
+                        <span>|</span>
+                        <a href="mailto:mayanksr2728@gmail.com">mayanksr2728@gmail.com</a>
+                        <span>|</span>
+                        <a href="mailto:mayanksingh@my.uopeople.edu">mayanksingh@my.uopeople.edu</a>
+                        <span>|</span>
+                        <a href="https://linkedin.com/in/mayank-singh-medphysics" target="_blank" rel="noopener">linkedin.com/in/mayank-singh-medphysics</a>
+                        <span>|</span>
+                        <a href="https://mayanksr2728.github.io" target="_blank" rel="noopener">mayanksr2728.github.io</a>
+                    </div>
+                    <div class="typewriter-sub">Computational radiobiology &amp; radiation-response modeling... System: ONLINE</div>
+                </header>
+
+                <main class="matrix-grid">
+                    <section class="hud-card span-3">
+                        <h3>Research Interests &amp; Core Focus</h3>
+                        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.65;">
+                            Computational radiobiology; radiation-response modeling; validation and uncertainty quantification of prediction models. Dual-degree undergraduate (Computer Science with AI/ML, and Health Sciences) with hands-on experience in cross-platform transcriptomic analysis of acute radiation response and multi-omics data harmonization.
+                        </p>
+                    </section>
+
+                    <section class="hud-card span-2">
+                        <h3>Academic Credentials [EDUCATION]</h3>
+                        
+                        <div class="stream-node">
+                            <div class="node-meta">EDU_01 // EXPECTED APR 2030 // JSS UNIVERSITY, NOIDA, INDIA</div>
+                            <div class="node-header">B.Tech., Computer Science &amp; Engineering (AI &amp; ML)</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li>IEEE Contributing Branch and University Research Group Representative (hosted 4 events since 2026) | 2026 – Present</li>
+                                    <li>Managing Lead of JAXCOM Society (won 6 hackathons and computing competitions) | 2026 – Present</li>
+                                    <li>University Football and Futsal Player — Left Mid &amp; Left Forward (won 2 state championships) | 2026 – Present</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">EDU_02 // EXPECTED MAY 2027 // UNIVERSITY OF THE PEOPLE</div>
+                            <div class="node-header">B.S., Health Sciences | GPA: 3.78 / 4.0 (Recent)</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li>5 Consecutive Dean’s List Awards and 1 President’s List Award | 2025 – Present</li>
+                                    <li>Acquired computational lab and business skills; participated in start-up vendor initiatives | 2025 – Present</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">EDU_03 // EXPECTED FEB 2027 // JOHNS HOPKINS UNIVERSITY (ONLINE)</div>
+                            <div class="node-header">Genomic Data Science Specialization [94%]</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li>Developed hands-on experience in computational data handling, R-script workflows, and Python engagement | 2026 – Present</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">EDU_04 // COMPLETED 2024 // NEW SRI CHAITANYA PU COLLEGE, BALLARI</div>
+                            <div class="node-header">Senior Secondary Schooling, Science (PCMB) | 3.3 GPA</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li>Aced Biology in Grade 11 — Top Ranker across the entire PUC Franchise (99/100) | 2023 – 2024</li>
+                                    <li>Selected for the institutional competitive batch (Super-10) throughout senior secondary schooling | 2022 – 2024</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">EDU_05 // COMPLETED 2022 // KENDRIYA VIDYALAYA SECTOR 8, RK PURAM, NEW DELHI</div>
+                            <div class="node-header">Secondary Schooling, Science | 3.64 GPA</div>
+                        </div>
+                    </section>
+
+                    <section class="hud-card">
+                        <h3>Bioinformatics &amp; Tech Stack</h3>
+                        
+                        <div class="skill-group-label">Languages &amp; Tools</div>
+                        <div class="chip-stack">
+                            <div class="chip-badge">Python (pandas, scikit-learn, XGBoost)</div>
+                            <div class="chip-badge">R (Bioconductor)</div>
+                            <div class="chip-badge">Bash / Linux</div>
+                            <div class="chip-badge">Git</div>
+                            <div class="chip-badge">C / C++</div>
+                        </div>
+
+                        <div class="skill-group-label">Analytical Methods</div>
+                        <div class="chip-stack">
+                            <div class="chip-badge">LASSO &amp; Gradient Boosting</div>
+                            <div class="chip-badge">Cross-Cohort Validation</div>
+                            <div class="chip-badge">Uncertainty Quantification</div>
+                            <div class="chip-badge">Multi-Omics (RNA-seq, Mutation, Methylation, CNV)</div>
+                            <div class="chip-badge">TCGA Data Harmonization</div>
+                        </div>
+
+                        <div class="skill-group-label">Languages Spoken</div>
+                        <div class="chip-stack">
+                            <div class="chip-badge">English</div>
+                            <div class="chip-badge">Hindi</div>
+                            <div class="chip-badge">Kannada</div>
+                            <div class="chip-badge">Telugu</div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- PAGE 2: RESEARCH OUTPUTS & PROJECTS -->
+            <div id="projects-view" class="page-view">
+                <header class="terminal-header">
+                    <h1 class="matrix-title">RESEARCH OUTPUTS &amp; PROJECTS</h1>
+                    <div class="typewriter-sub">Querying peer-reviewed manuscripts &amp; active pipelines... Status: SECURE</div>
+                </header>
+                <main class="matrix-grid">
+                    
+                    <section class="hud-card span-3">
+                        <h3>Published or Accepted Outputs</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">PUB_01 // SOLO AUTHOR // PROCEEDINGS &amp; EXTENDED ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                            <div class="node-header">A Cross-Cohort Robust, p53-Dependent Transcriptomic Signature of Acute Radiation Response</div>
+                            <div class="node-data">M. Singh — MIT Undergraduate Research Technology Conference 2026 (Proceedings, IEEE Xplore); Extended Abstract, Sigma Xi International Forum of Research Excellence 2026.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PUB_02 // CO-AUTHORED // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                            <div class="node-header">Simpler Is Better: A 4-Gene Blood Test Matches Complex Machine Learning for Radiation Emergency Triage</div>
+                            <div class="node-data">M. Singh, K. Banerjee — World Congress on Undergraduate Research 2027, Abu Dhabi.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PUB_03 // SOLO AUTHOR // ABSTRACT <span class="status-tag">ACCEPTED</span></div>
+                            <div class="node-header">Biophysical Coupling of Track-Structure Radiolysis to Damage-Induced Chromatin Compartmentalisation in Acute Radiation Syndrome</div>
+                            <div class="node-data">M. Singh — APS Global Physics Summit 2027.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PUB_04 // SOLO AUTHOR // BOOK CHAPTER (EXPECTED JAN 2027) <span class="status-tag">ACCEPTED</span></div>
+                            <div class="node-header">AI-Driven Multi-omics in Lung, Prostate and Neuro-oncology</div>
+                            <div class="node-data">M. Singh — In: <em>Smart Biology: AI in Proteomics</em>, CRC Press – Taylor &amp; Francis Group.</div>
+                        </div>
+                    </section>
+
+                    <section class="hud-card span-3">
+                        <h3>Under Review &amp; In Preparation</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">SUB_01 // CO-AUTHORED // RECOMB 2027 <span class="status-tag review">UNDER REVIEW</span></div>
+                            <div class="node-header">High Discrimination Masks Uncertainty Quantification Collapse in Cross-Platform Transcriptomic Transfer: A Formal Bound and Benchmark</div>
+                            <div class="node-data">M. Singh, K. Banerjee — Submitted to RECOMB 2027.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">SUB_02 // ICRR-2027 <span class="status-tag review">UNDER REVIEW</span></div>
+                            <div class="node-header">Calibrated cross-platform transcriptomic domain alignment for emergency biodosimetry triage</div>
+                            <div class="node-data">Submitted to International Congress of Radiation Research (ICRR-2027).</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PREP_01 // PROSPERO CRD420251137501 <span class="status-tag review">IN PREPARATION</span></div>
+                            <div class="node-header">Systematic review: next-generation EGFR/ALK inhibitors in NSCLC</div>
+                            <div class="node-data">Registered systematic review protocol (PROSPERO ID: CRD420251137501), currently in manuscript preparation.</div>
+                        </div>
+                    </section>
+
+                    <section class="hud-card span-3">
+                        <h3>Selected Research &amp; Engineering Projects</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">PROJ_01 // 2025 // LEAD, BIOINFORMATICS PIPELINE</div>
+                            <div class="node-header">Radiation-Induced DNA Damage and Carcinogenesis</div>
+                            <div class="node-data">Developed computational bioinformatics pipeline investigating radiation-induced genomic instability and double-strand break (DSB) repair mechanisms.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PROJ_02 // 2026 – PRESENT // LEAD, PIPELINE &amp; MAPPING</div>
+                            <div class="node-header">Multi-Omics of Ovarian Cancer (TCGA)</div>
+                            <div class="node-data">Leading multi-omics data harmonization and analytical mapping across somatic mutation, RNA-seq, and DNA methylation cohorts in TCGA ovarian cancer datasets.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">PROJ_03 // 2026 // PROJECT LEAD &amp; DATA ANALYST (NASA SPACE APPS CHALLENGE)</div>
+                            <div class="node-header">Project Bio-Tesseract</div>
+                            <div class="node-data">Architected a health monitoring and telemetry analytics system engineered for extreme environments as part of the NASA Space Apps Challenge.</div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+
+            <!-- PAGE 3: EXPERIENCE & LAB PREPARATION -->
+            <div id="experience-view" class="page-view">
+                <header class="terminal-header">
+                    <h1 class="matrix-title">EXPERIENCE &amp; LAB PREPARATION</h1>
+                    <div class="typewriter-sub">Accessing research service, ventures &amp; wet/dry lab logs... Status: SECURE</div>
+                </header>
+                <main class="matrix-grid">
+                    
+                    <section class="hud-card span-3">
+                        <h3>Experience &amp; Academic Service</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">EXP_01 // AUG 2025 – PRESENT // NOIDA, INDIA</div>
+                            <div class="node-header">Founder and Lead @ VarchasX</div>
+                            <div class="node-data">Health-technology venture; solo developer of <strong>Project Golden Hour</strong>, a real-time patient-occupancy monitoring system designed for hospitals and ambulance fleets.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">EXP_02 // PRESENT // INTERNATIONAL RESEARCH CONSORTIUM</div>
+                            <div class="node-header">Contributing Research Member, Working Group 5 @ International Parkinson and Movement Disorder Society</div>
+                            <div class="node-data">Providing research coordination and protocol optimization support within Working Group 5.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">EXP_03 // PRESENT // PEER REVIEW</div>
+                            <div class="node-header">Ad Hoc Reviewer Trainee @ AlQalam Journal of Medical and Applied Sciences</div>
+                            <div class="node-data">Reviewed submitted manuscripts for methodological clarity, structural rigor, and scientific relevance, delivering detailed peer-review feedback.</div>
+                        </div>
+                    </section>
+
+                    <section class="hud-card span-3">
+                        <h3>Technical &amp; Laboratory Preparation</h3>
+                        
+                        <div class="stream-node">
+                            <div class="node-meta">LAB_01 // B.TECH. IN COMPUTER SCIENCE (AI &amp; ML) // JSS UNIVERSITY</div>
+                            <div class="node-header">Computing &amp; Engineering Lab Foundations (International Conference Participant)</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li><strong>[COMPUTER SCIENCE / AI &amp; ML]</strong> C/C++ programming, data structures, digital logic, circuit testing, CAD, and applied physical-chemical analysis.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">LAB_02 // B.S. IN HEALTH SCIENCES // UNIVERSITY OF THE PEOPLE</div>
+                            <div class="node-header">Biomedical &amp; Computational Health Lab Skills (International Conference Participant)</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li><strong>[HEALTH SCIENCE / BIOLOGY]</strong> Experimental design, biochemical assay analysis, membrane and enzyme modeling, gene expression simulation, and scientific reporting.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="stream-node">
+                            <div class="node-meta">LAB_03 // SENIOR SECONDARY LABORATORY // 6+ STATE-LEVEL &amp; VIRTUAL SYMPOSIUMS</div>
+                            <div class="node-header">Multidisciplinary Wet-Lab &amp; Instrumentation Training</div>
+                            <div class="node-data">
+                                <ul>
+                                    <li><strong>[BIOLOGY]</strong> Microscopy, DNA extraction, histology, ecological sampling, genetic pedigree analysis, and specimen identification.</li>
+                                    <li><strong>[CHEMISTRY]</strong> Volumetric titration, qualitative salt and functional group analysis, chromatography, colloid preparation, reaction kinetics, calorimetry, and food testing.</li>
+                                    <li><strong>[PHYSICS]</strong> Precision metrology, DC circuit and resistance analysis, galvanometer calibration, acoustic resonance, geometrical optics, and semiconductor diode characterization.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </section>
+                </main>
+            </div>
+
+            <!-- PAGE 4: TRAINING AND HONORS -->
+            <div id="grants-view" class="page-view">
+                <header class="terminal-header">
+                    <h1 class="matrix-title">TRAINING, GRANTS &amp; HONORS</h1>
+                    <div class="typewriter-sub">Retrieving research funding, certifications &amp; competition records... Status: SECURE</div>
+                </header>
+                <main class="matrix-grid">
+                    
+                    <section class="hud-card span-3">
+                        <h3>Research Grants &amp; Certifications</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">GRANT_01 // JSS UNIVERSITY, NOIDA</div>
+                            <div class="node-header">Research Financial Assistance (Research Grant) — ₹40,000 INR</div>
+                            <div class="node-data">Institutional research grant awarded by JSS University.</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">GRANT_02 // JSS MAHAVIDYAPEETHA, MYSORE</div>
+                            <div class="node-header">Research Financial Assistance (Research Grant)</div>
+                            <div class="node-data">Institutional research financial assistance awarded by JSS Mahavidyapeetha, Mysore (Amount Undisclosed).</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">CERT_01 // 2025 – 2028 // NIDA CLINICAL TRIALS NETWORK</div>
+                            <div class="node-header">Good Clinical Practice (GCP) Certification</div>
+                            <div class="node-data">Certified in clinical trial ethics, protocol compliance, and human subjects research standards via NIDA Clinical Trials Network.</div>
+                        </div>
+                    </section>
+
+                    <section class="hud-card span-3">
+                        <h3>Competitions &amp; Academic Honors</h3>
+                        <div class="stream-node">
+                            <div class="node-meta">HONOR_01 // 2026 // JSS UNIVERSITY, NOIDA</div>
+                            <div class="node-header">Winner — IEEE Day National Hackathon 2026</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">HONOR_02 // GLOBAL &amp; NATIONAL RANKING // SOLO (TEAM PERSEVERANCE)</div>
+                            <div class="node-header">Global Rank 1230 &amp; National Rank 121 — IEEEXtreme Global Programming Competition</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">HONOR_03 // NATIONAL HACKATHON</div>
+                            <div class="node-header">Second Runner-Up — HackCBS 9.0</div>
+                        </div>
+                        <div class="stream-node">
+                            <div class="node-meta">HONOR_04 // 2025 – PRESENT // UNIVERSITY OF THE PEOPLE</div>
+                            <div class="node-header">5 Consecutive Dean’s List Awards &amp; 1 President’s List Award</div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+
+            <!-- FOOTER: PROFILE IDENTIFIER -->
+            <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(168, 85, 247, 0.25); text-align: center;">
+                <div style="display: inline-block; padding: 4px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); background: rgba(10, 8, 20, 0.8);">
+                    <img src="288006870.jpg" alt="Mayank Singh" onerror="this.style.display='none'" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block;">
+                </div>
+                <div style="font-size: 0.8rem; color: rgba(168, 85, 247, 0.8); margin-top: 10px; letter-spacing: 2px;">
+                    OPERATOR // MAYANK SINGH // GREATER NOIDA, INDIA
+                </div>
+            </footer>
+
+        </div>
+    </div> <!-- END #hud-dossier-mode -->
+
+    <!-- Three.js for 3D DNA Helix in Dossier Mode -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
-        // --- 3D Mouse Parallax Tilt Effect ---
+        /* =========================================================
+           MODE SWITCHING (LANDING PAGE <-> 3D HUD DOSSIER)
+           ========================================================= */
+        let hudInitialized = false;
+
+        function openHudDossier(initialView = 'home-view') {
+            document.getElementById('landing-mode').style.display = 'none';
+            const hudMode = document.getElementById('hud-dossier-mode');
+            hudMode.classList.add('active-mode');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            if (!hudInitialized) {
+                initHudCanvases();
+                hudInitialized = true;
+            } else {
+                handleHudResize();
+            }
+
+            const targetBtn = document.getElementById('btn-' + initialView);
+            if (targetBtn) {
+                switchView(initialView, targetBtn);
+            }
+        }
+
+        function closeHudDossier() {
+            document.getElementById('hud-dossier-mode').classList.remove('active-mode');
+            document.getElementById('landing-mode').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        /* =========================================================
+           LANDING PAGE CAROUSEL, TERMINAL & FORM
+           ========================================================= */
+        const slides = [
+            {
+                title: "IEEE Day National Hackathon 2026 — 1st Place",
+                subtitle: "Built and shipped a full-stack clinical triage system under sprint constraints at JSS University, Noida.",
+                thumbLabel: "01 // IEEE 1st",
+                img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                title: "MIT URTC 2026 & Sigma Xi IFoRE Proceedings",
+                subtitle: "Solo-authored cross-cohort robust, p53-dependent transcriptomic signature of acute radiation response.",
+                thumbLabel: "02 // MIT URTC",
+                img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                title: "Project Bio-Tesseract — NASA Space Apps Challenge",
+                subtitle: "Architected a health monitoring and telemetry analytics system engineered for extreme environments.",
+                thumbLabel: "03 // Space Apps",
+                img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                title: "TCGA Ovarian Cancer Multi-Omics Harmonization",
+                subtitle: "Analytical mapping across somatic mutation, RNA-seq, and DNA methylation cohorts for precision oncology.",
+                thumbLabel: "04 // Multi-Omics",
+                img: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                title: "Project Golden Hour @ VarchasX",
+                subtitle: "Real-time patient-occupancy monitoring platform built for flagship hospitals and ambulance fleets.",
+                thumbLabel: "05 // VarchasX",
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
+            }
+        ];
+
+        let currentSlide = 0;
+        const imgEl = document.getElementById('carousel-img');
+        const titleEl = document.getElementById('carousel-title');
+        const subtitleEl = document.getElementById('carousel-subtitle');
+        const counterEl = document.getElementById('carousel-counter');
+        const thumbsContainer = document.getElementById('carousel-thumbs');
+
+        function renderThumbnails() {
+            thumbsContainer.innerHTML = slides.map((slide, idx) => `
+                <button 
+                    onclick="goToSlide(${idx})" 
+                    class="group text-left rounded-lg overflow-hidden border transition-all cursor-pointer ${idx === currentSlide ? 'border-mintNeon ring-1 ring-mintNeon bg-emerald-950/60' : 'border-emerald-400/15 bg-obsidian/70 opacity-65 hover:opacity-100'}"
+                >
+                    <div class="h-12 sm:h-16 overflow-hidden">
+                        <img src="${slide.img}" alt="${slide.thumbLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="px-2 py-1.5 font-mono text-[10px] sm:text-xs truncate ${idx === currentSlide ? 'text-mintNeon font-bold' : 'text-slate-400'}">
+                        ${slide.thumbLabel}
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function goToSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            const slide = slides[currentSlide];
+            imgEl.style.opacity = '0.35';
+            setTimeout(() => {
+                imgEl.src = slide.img;
+                titleEl.textContent = slide.title;
+                subtitleEl.textContent = slide.subtitle;
+                counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+                imgEl.style.opacity = '0.8';
+            }, 140);
+            renderThumbnails();
+        }
+
+        document.getElementById('prev-btn').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('next-btn').addEventListener('click', () => goToSlide(currentSlide + 1));
+        renderThumbnails();
+
+        // Interactive Bash Terminal
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+
+        const commands = {
+            help: "Available commands: achievements, stack, education, contact, dossier, clear",
+            achievements: "→ 1st Place IEEE Day National Hackathon (₹40,000 Grant) | Global Rank 1230 (National 121) IEEEXtreme | 2nd Runner-Up HackCBS 9.0 | MIT URTC 2026, WorldCUR 2027 & APS Summit 2027 Accepted.",
+            stack: "→ Python (pandas, scikit-learn, XGBoost), R (Bioconductor), C/C++, Bash/Linux, Git, LASSO & Gradient Boosting, TCGA Harmonization.",
+            education: "→ B.Tech CSE (AI & ML) @ JSS University (2030) | B.S. Health Sciences @ UoPeople (3.78 GPA, 2027) | Genomic Data Science @ Johns Hopkins (94%).",
+            contact: "→ Email: mayanksr2728@gmail.com | Academic: mayanksingh@my.uopeople.edu | LinkedIn: /in/mayank-singh-medphysics"
+        };
+
+        function appendTerminalLine(cmd, response) {
+            const block = document.createElement('div');
+            block.innerHTML = `
+                <div class="text-mintNeon">$ ${cmd}</div>
+                <div class="text-slate-200 pl-2">${response}</div>
+            `;
+            terminalOutput.appendChild(block);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function runDemoCmd(cmd) {
+            const clean = cmd.trim().toLowerCase();
+            if (clean === 'clear') {
+                terminalOutput.innerHTML = '';
+                return;
+            }
+            if (clean === 'dossier') {
+                appendTerminalLine(clean, 'Launching 3D Radiation Genomics Dossier...');
+                setTimeout(() => openHudDossier('home-view'), 300);
+                return;
+            }
+            const reply = commands[clean] || `Command not found: '${clean}'. Type 'help' for valid commands.`;
+            appendTerminalLine(clean, reply);
+        }
+
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = terminalInput.value.trim();
+            if (!val) return;
+            runDemoCmd(val);
+            terminalInput.value = '';
+        });
+
+        // Static Form Handler
+        const collabForm = document.getElementById('collab-form');
+        const collabEmail = document.getElementById('collab-email');
+        const formFeedback = document.getElementById('form-feedback');
+
+        collabForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!collabEmail.value || !collabEmail.value.includes('@')) return;
+            formFeedback.classList.remove('hidden');
+            collabEmail.value = '';
+        });
+
+        /* =========================================================
+           LEGACY 3D HUD DOSSIER VIEW SWITCHER & CANVASES
+           ========================================================= */
         const hudWrapper = document.querySelector('.hud-wrapper');
 
         document.addEventListener('mousemove', (e) => {
+            if (!document.getElementById('hud-dossier-mode').classList.contains('active-mode')) return;
             const xAxis = (window.innerWidth / 2 - e.pageX) / 60;
             const yAxis = (window.innerHeight / 2 - e.pageY) / 60;
-            
             hudWrapper.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
@@ -680,16 +1454,14 @@
             hudWrapper.style.transition = 'none';
         });
 
-        // View Switcher Script with Multi-Background Handler
         function switchView(viewId, element) {
             const views = document.querySelectorAll('.page-view');
             views.forEach(v => v.classList.remove('active-view'));
-
             document.getElementById(viewId).classList.add('active-view');
 
             const buttons = document.querySelectorAll('.nav-btn');
             buttons.forEach(b => b.classList.remove('active'));
-            element.classList.add('active');
+            if (element) element.classList.add('active');
 
             const dnaContainer = document.getElementById('canvas-container-dna');
             const binaryContainer = document.getElementById('canvas-container-binary');
@@ -712,264 +1484,252 @@
             }
         }
 
-        // --- 1. Three.js DNA Fragment Setup ---
-        function generateCircularParticleTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 32;
-            canvas.height = 32;
-            const ctx = canvas.getContext('2d');
-            const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
-            gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, 32, 32);
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.colorSpace = THREE.SRGBColorSpace;
-            return texture;
-        }
+        let camera, renderer, dnaStructure, resizeBinaryCanvas, resizeAtgcCanvas, initAtgcRows, resizeBacteriaCanvas, initBacteria;
 
-        const dnaContainerElem = document.getElementById('canvas-container-dna');
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 45;
+        function initHudCanvases() {
+            // 1. Three.js DNA Fragment Setup
+            function generateCircularParticleTexture() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 32;
+                canvas.height = 32;
+                const ctx = canvas.getContext('2d');
+                const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
+                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 32, 32);
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.colorSpace = THREE.SRGBColorSpace;
+                return texture;
+            }
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        dnaContainerElem.appendChild(renderer.domElement);
+            const dnaContainerElem = document.getElementById('canvas-container-dna');
+            const scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 45;
 
-        const pairCount = 75;
-        const curveRadius = 8.5;
-        const helixLength = 65;
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            dnaContainerElem.appendChild(renderer.domElement);
 
-        const strandA_Geometry = new THREE.BufferGeometry();
-        const strandB_Geometry = new THREE.BufferGeometry();
-        const rungsGeometry = new THREE.BufferGeometry();
+            const pairCount = 75;
+            const curveRadius = 8.5;
+            const helixLength = 65;
 
-        const positionsA = [];
-        const positionsB = [];
-        const positionsRungs = [];
+            const strandA_Geometry = new THREE.BufferGeometry();
+            const strandB_Geometry = new THREE.BufferGeometry();
+            const rungsGeometry = new THREE.BufferGeometry();
 
-        for (let i = 0; i < pairCount; i++) {
-            const progress = (i / pairCount);
-            const y = (progress * helixLength) - (helixLength / 2);
-            const angle = progress * Math.PI * 6.5;
+            const positionsA = [];
+            const positionsB = [];
+            const positionsRungs = [];
 
-            const xA = Math.cos(angle) * curveRadius;
-            const zA = Math.sin(angle) * curveRadius;
-            positionsA.push(xA, y, zA);
+            for (let i = 0; i < pairCount; i++) {
+                const progress = (i / pairCount);
+                const y = (progress * helixLength) - (helixLength / 2);
+                const angle = progress * Math.PI * 6.5;
 
-            const xB = Math.cos(angle + Math.PI) * curveRadius;
-            const zB = Math.sin(angle + Math.PI) * curveRadius;
-            positionsB.push(xB, y, zB);
+                const xA = Math.cos(angle) * curveRadius;
+                const zA = Math.sin(angle) * curveRadius;
+                positionsA.push(xA, y, zA);
 
-            positionsRungs.push(xA, y, zA);
-            positionsRungs.push(xB, y, zB);
-        }
+                const xB = Math.cos(angle + Math.PI) * curveRadius;
+                const zB = Math.sin(angle + Math.PI) * curveRadius;
+                positionsB.push(xB, y, zB);
 
-        strandA_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsA, 3));
-        strandB_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsB, 3));
-        rungsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsRungs, 3));
+                positionsRungs.push(xA, y, zA);
+                positionsRungs.push(xB, y, zB);
+            }
 
-        const safeDotTexture = generateCircularParticleTexture();
-        const materialA = new THREE.PointsMaterial({ color: 0x10b981, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-        const materialB = new THREE.PointsMaterial({ color: 0xa855f7, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-        const rungsMaterial = new THREE.LineBasicMaterial({ color: 0x4b5563, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending });
+            strandA_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsA, 3));
+            strandB_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsB, 3));
+            rungsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsRungs, 3));
 
-        const pointsStrandA = new THREE.Points(strandA_Geometry, materialA);
-        const pointsStrandB = new THREE.Points(strandB_Geometry, materialB);
-        const lineRungs = new THREE.LineSegments(rungsGeometry, rungsMaterial);
+            const safeDotTexture = generateCircularParticleTexture();
+            const materialA = new THREE.PointsMaterial({ color: 0x10b981, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+            const materialB = new THREE.PointsMaterial({ color: 0xa855f7, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+            const rungsMaterial = new THREE.LineBasicMaterial({ color: 0x4b5563, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending });
 
-        const dnaStructure = new THREE.Group();
-        dnaStructure.add(pointsStrandA);
-        dnaStructure.add(pointsStrandB);
-        dnaStructure.add(lineRungs);
-        dnaStructure.rotation.z = 0.35;
-        dnaStructure.position.x = 16;
-        scene.add(dnaStructure);
+            const pointsStrandA = new THREE.Points(strandA_Geometry, materialA);
+            const pointsStrandB = new THREE.Points(strandB_Geometry, materialB);
+            const lineRungs = new THREE.LineSegments(rungsGeometry, rungsMaterial);
 
-        function animateDNA() {
-            requestAnimationFrame(animateDNA);
-            dnaStructure.rotation.y += 0.007;
-            dnaStructure.position.y = Math.sin(Date.now() * 0.0008) * 2;
-            renderer.render(scene, camera);
-        }
-        animateDNA();
+            dnaStructure = new THREE.Group();
+            dnaStructure.add(pointsStrandA);
+            dnaStructure.add(pointsStrandB);
+            dnaStructure.add(lineRungs);
+            dnaStructure.rotation.z = 0.35;
+            dnaStructure.position.x = window.innerWidth < 950 ? 0 : 16;
+            scene.add(dnaStructure);
 
-        // --- 2. Matrix Binary Rain Effect Setup ---
-        const matrixCanvas = document.getElementById('matrix-canvas');
-        const ctxBinary = matrixCanvas.getContext('2d');
+            function animateDNA() {
+                requestAnimationFrame(animateDNA);
+                dnaStructure.rotation.y += 0.007;
+                dnaStructure.position.y = Math.sin(Date.now() * 0.0008) * 2;
+                renderer.render(scene, camera);
+            }
+            animateDNA();
 
-        function resizeBinaryCanvas() {
-            matrixCanvas.width = window.innerWidth;
-            matrixCanvas.height = window.innerHeight;
-        }
-        resizeBinaryCanvas();
+            // 2. Matrix Binary Rain
+            const matrixCanvas = document.getElementById('matrix-canvas');
+            const ctxBinary = matrixCanvas.getContext('2d');
+            const binaryChars = "0101010101010101010101010101010101010101ABCDEFXYZ<>//\\{}[]";
+            const fontSizeBinary = 14;
+            let binaryDrops = [];
 
-        const binaryChars = "0101010101010101010101010101010101010101ABCDEFXYZ<>//\\{}[]";
-        const fontSizeBinary = 14;
-        let binaryColumns = matrixCanvas.width / fontSizeBinary;
-        let binaryDrops = [];
-        for (let i = 0; i < binaryColumns; i++) {
-            binaryDrops[i] = 1;
-        }
+            resizeBinaryCanvas = function() {
+                matrixCanvas.width = window.innerWidth;
+                matrixCanvas.height = window.innerHeight;
+                const cols = Math.floor(matrixCanvas.width / fontSizeBinary);
+                binaryDrops = Array(cols).fill(1);
+            };
+            resizeBinaryCanvas();
 
-        function drawMatrixRain() {
-            ctxBinary.fillStyle = 'rgba(3, 5, 13, 0.12)';
-            ctxBinary.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            setInterval(() => {
+                ctxBinary.fillStyle = 'rgba(3, 5, 13, 0.12)';
+                ctxBinary.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+                ctxBinary.fillStyle = '#10b981';
+                ctxBinary.font = fontSizeBinary + 'px "Courier New", monospace';
 
-            ctxBinary.fillStyle = '#10b981';
-            ctxBinary.font = fontSizeBinary + 'px "Courier New", monospace';
-
-            for (let i = 0; i < binaryDrops.length; i++) {
-                const text = binaryChars.charAt(Math.floor(Math.random() * binaryChars.length));
-                ctxBinary.fillText(text, i * fontSizeBinary, binaryDrops[i] * fontSizeBinary);
-
-                if (binaryDrops[i] * fontSizeBinary > matrixCanvas.height && Math.random() > 0.975) {
-                    binaryDrops[i] = 0;
+                for (let i = 0; i < binaryDrops.length; i++) {
+                    const text = binaryChars.charAt(Math.floor(Math.random() * binaryChars.length));
+                    ctxBinary.fillText(text, i * fontSizeBinary, binaryDrops[i] * fontSizeBinary);
+                    if (binaryDrops[i] * fontSizeBinary > matrixCanvas.height && Math.random() > 0.975) {
+                        binaryDrops[i] = 0;
+                    }
+                    binaryDrops[i]++;
                 }
-                binaryDrops[i]++;
-            }
-        }
-        setInterval(drawMatrixRain, 33);
+            }, 33);
 
-        // --- 3. ATGC & AMRITA Animation Setup ---
-        const atgcCanvas = document.getElementById('atgc-canvas');
-        const ctxAtgc = atgcCanvas.getContext('2d');
+            // 3. ATGC & AMRITA Stream
+            const atgcCanvas = document.getElementById('atgc-canvas');
+            const ctxAtgc = atgcCanvas.getContext('2d');
+            const atgcFontSize = 16;
+            let rowData = [];
+            const patternText = "ATGCATGCATGC -- [ AMRITA ] -- ATGCATGCATGC";
 
-        function resizeAtgcCanvas() {
-            atgcCanvas.width = window.innerWidth;
-            atgcCanvas.height = window.innerHeight;
-        }
-        resizeAtgcCanvas();
+            resizeAtgcCanvas = function() {
+                atgcCanvas.width = window.innerWidth;
+                atgcCanvas.height = window.innerHeight;
+            };
+            resizeAtgcCanvas();
 
-        const atgcFontSize = 16;
-        let rowData = [];
-        const patternText = "ATGCATGCATGC -- [ AMRITA ] -- ATGCATGCATGC";
-        
-        function initAtgcRows() {
-            let atgcRows = Math.floor(atgcCanvas.height / (atgcFontSize * 2.2));
-            rowData = [];
-            for (let i = 0; i < atgcRows; i++) {
-                rowData.push({
-                    x: (Math.random() * -atgcCanvas.width) - 100,
-                    y: (i * atgcFontSize * 2.2) + 40,
-                    speed: 1.5 + Math.random() * 1.5
-                });
-            }
-        }
-        initAtgcRows();
-
-        function drawAtgcStream() {
-            ctxAtgc.fillStyle = 'rgba(3, 5, 13, 0.25)';
-            ctxAtgc.fillRect(0, 0, atgcCanvas.width, atgcCanvas.height);
-
-            ctxAtgc.font = 'bold ' + atgcFontSize + 'px "Courier New", monospace';
-            ctxAtgc.shadowBlur = 8;
-            ctxAtgc.shadowColor = '#10b981';
-
-            for (let i = 0; i < rowData.length; i++) {
-                let row = rowData[i];
-                ctxAtgc.fillStyle = '#38ef7d';
-                ctxAtgc.fillText(patternText, row.x, row.y);
-                row.x += row.speed;
-                if (row.x > atgcCanvas.width) {
-                    row.x = -800;
-                    row.speed = 1.5 + Math.random() * 1.5;
+            initAtgcRows = function() {
+                let atgcRows = Math.floor(atgcCanvas.height / (atgcFontSize * 2.2));
+                rowData = [];
+                for (let i = 0; i < atgcRows; i++) {
+                    rowData.push({
+                        x: (Math.random() * -atgcCanvas.width) - 100,
+                        y: (i * atgcFontSize * 2.2) + 40,
+                        speed: 1.5 + Math.random() * 1.5
+                    });
                 }
-            }
-            ctxAtgc.shadowBlur = 0;
-        }
-        setInterval(drawAtgcStream, 30);
+            };
+            initAtgcRows();
 
-        // --- 4. Bacterial Fission Animation Setup ---
-        const bacteriaCanvas = document.getElementById('bacteria-canvas');
-        const ctxBacteria = bacteriaCanvas.getContext('2d');
+            setInterval(() => {
+                ctxAtgc.fillStyle = 'rgba(3, 5, 13, 0.25)';
+                ctxAtgc.fillRect(0, 0, atgcCanvas.width, atgcCanvas.height);
+                ctxAtgc.font = 'bold ' + atgcFontSize + 'px "Courier New", monospace';
+                ctxAtgc.shadowBlur = 8;
+                ctxAtgc.shadowColor = '#10b981';
 
-        function resizeBacteriaCanvas() {
-            bacteriaCanvas.width = window.innerWidth;
-            bacteriaCanvas.height = window.innerHeight;
-        }
-        resizeBacteriaCanvas();
-
-        let bacteriaList = [];
-        const maxBacteria = 18;
-
-        function initBacteria() {
-            bacteriaList = [];
-            for (let i = 0; i < maxBacteria; i++) {
-                bacteriaList.push({
-                    x: Math.random() * bacteriaCanvas.width,
-                    y: Math.random() * bacteriaCanvas.height,
-                    vx: (Math.random() - 0.5) * 1.2,
-                    vy: (Math.random() - 0.5) * 1.2,
-                    radius: 18 + Math.random() * 25,
-                    fissionPhase: Math.random() * Math.PI * 2,
-                    fissionSpeed: 0.01 + Math.random() * 0.02,
-                    colorType: Math.random() > 0.4 ? '#10b981' : '#a855f7'
-                });
-            }
-        }
-        initBacteria();
-
-        function drawBacteriaFission() {
-            ctxBacteria.fillStyle = 'rgba(3, 5, 13, 0.2)';
-            ctxBacteria.fillRect(0, 0, bacteriaCanvas.width, bacteriaCanvas.height);
-
-            for (let i = 0; i < bacteriaList.length; i++) {
-                let b = bacteriaList[i];
-
-                b.x += b.vx;
-                b.y += b.vy;
-
-                if (b.x < 50 || b.x > bacteriaCanvas.width - 50) b.vx *= -1;
-                if (b.y < 50 || b.y > bacteriaCanvas.height - 50) b.vy *= -1;
-
-                b.fissionPhase += b.fissionSpeed;
-                let pinch = Math.sin(b.fissionPhase);
-
-                ctxBacteria.save();
-                ctxBacteria.translate(b.x, b.y);
-
-                ctxBacteria.strokeStyle = b.colorType;
-                ctxBacteria.fillStyle = b.colorType === '#10b981' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(168, 85, 247, 0.15)';
-                ctxBacteria.lineWidth = 2;
-                ctxBacteria.shadowBlur = 12;
-                ctxBacteria.shadowColor = b.colorType;
-
-                if (pinch > 0.5) {
-                    ctxBacteria.beginPath();
-                    ctxBacteria.arc(-b.radius * 0.6, 0, b.radius * 0.6, 0, Math.PI * 2);
-                    ctxBacteria.arc(b.radius * 0.6, 0, b.radius * 0.6, 0, Math.PI * 2);
-                    ctxBacteria.fill();
-                    ctxBacteria.stroke();
-
-                    ctxBacteria.fillStyle = '#ffffff';
-                    ctxBacteria.beginPath();
-                    ctxBacteria.arc(-b.radius * 0.6, 0, 3, 0, Math.PI * 2);
-                    ctxBacteria.arc(b.radius * 0.6, 0, 3, 0, Math.PI * 2);
-                    ctxBacteria.fill();
-                } else {
-                    ctxBacteria.beginPath();
-                    ctxBacteria.ellipse(0, 0, b.radius, b.radius * 0.55, 0, 0, Math.PI * 2);
-                    ctxBacteria.fill();
-                    ctxBacteria.stroke();
-
-                    ctxBacteria.strokeStyle = '#ffffff';
-                    ctxBacteria.lineWidth = 1;
-                    ctxBacteria.beginPath();
-                    ctxBacteria.arc(0, 0, b.radius * 0.25, 0, Math.PI);
-                    ctxBacteria.stroke();
+                for (let i = 0; i < rowData.length; i++) {
+                    let row = rowData[i];
+                    ctxAtgc.fillStyle = '#38ef7d';
+                    ctxAtgc.fillText(patternText, row.x, row.y);
+                    row.x += row.speed;
+                    if (row.x > atgcCanvas.width) {
+                        row.x = -800;
+                        row.speed = 1.5 + Math.random() * 1.5;
+                    }
                 }
+                ctxAtgc.shadowBlur = 0;
+            }, 30);
 
-                ctxBacteria.restore();
-            }
+            // 4. Bacterial Fission
+            const bacteriaCanvas = document.getElementById('bacteria-canvas');
+            const ctxBacteria = bacteriaCanvas.getContext('2d');
+            let bacteriaList = [];
+            const maxBacteria = 18;
+
+            resizeBacteriaCanvas = function() {
+                bacteriaCanvas.width = window.innerWidth;
+                bacteriaCanvas.height = window.innerHeight;
+            };
+            resizeBacteriaCanvas();
+
+            initBacteria = function() {
+                bacteriaList = [];
+                for (let i = 0; i < maxBacteria; i++) {
+                    bacteriaList.push({
+                        x: Math.random() * bacteriaCanvas.width,
+                        y: Math.random() * bacteriaCanvas.height,
+                        vx: (Math.random() - 0.5) * 1.2,
+                        vy: (Math.random() - 0.5) * 1.2,
+                        radius: 18 + Math.random() * 25,
+                        fissionPhase: Math.random() * Math.PI * 2,
+                        fissionSpeed: 0.01 + Math.random() * 0.02,
+                        colorType: Math.random() > 0.4 ? '#10b981' : '#a855f7'
+                    });
+                }
+            };
+            initBacteria();
+
+            setInterval(() => {
+                ctxBacteria.fillStyle = 'rgba(3, 5, 13, 0.2)';
+                ctxBacteria.fillRect(0, 0, bacteriaCanvas.width, bacteriaCanvas.height);
+
+                for (let i = 0; i < bacteriaList.length; i++) {
+                    let b = bacteriaList[i];
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    if (b.x < 50 || b.x > bacteriaCanvas.width - 50) b.vx *= -1;
+                    if (b.y < 50 || b.y > bacteriaCanvas.height - 50) b.vy *= -1;
+                    b.fissionPhase += b.fissionSpeed;
+                    let pinch = Math.sin(b.fissionPhase);
+
+                    ctxBacteria.save();
+                    ctxBacteria.translate(b.x, b.y);
+                    ctxBacteria.strokeStyle = b.colorType;
+                    ctxBacteria.fillStyle = b.colorType === '#10b981' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(168, 85, 247, 0.15)';
+                    ctxBacteria.lineWidth = 2;
+                    ctxBacteria.shadowBlur = 12;
+                    ctxBacteria.shadowColor = b.colorType;
+
+                    if (pinch > 0.5) {
+                        ctxBacteria.beginPath();
+                        ctxBacteria.arc(-b.radius * 0.6, 0, b.radius * 0.6, 0, Math.PI * 2);
+                        ctxBacteria.arc(b.radius * 0.6, 0, b.radius * 0.6, 0, Math.PI * 2);
+                        ctxBacteria.fill();
+                        ctxBacteria.stroke();
+
+                        ctxBacteria.fillStyle = '#ffffff';
+                        ctxBacteria.beginPath();
+                        ctxBacteria.arc(-b.radius * 0.6, 0, 3, 0, Math.PI * 2);
+                        ctxBacteria.arc(b.radius * 0.6, 0, 3, 0, Math.PI * 2);
+                        ctxBacteria.fill();
+                    } else {
+                        ctxBacteria.beginPath();
+                        ctxBacteria.ellipse(0, 0, b.radius, b.radius * 0.55, 0, 0, Math.PI * 2);
+                        ctxBacteria.fill();
+                        ctxBacteria.stroke();
+
+                        ctxBacteria.strokeStyle = '#ffffff';
+                        ctxBacteria.lineWidth = 1;
+                        ctxBacteria.beginPath();
+                        ctxBacteria.arc(0, 0, b.radius * 0.25, 0, Math.PI);
+                        ctxBacteria.stroke();
+                    }
+                    ctxBacteria.restore();
+                }
+            }, 33);
         }
-        setInterval(drawBacteriaFission, 33);
 
-        // Global Resize Handler
-        window.addEventListener('resize', () => {
+        function handleHudResize() {
+            if (!hudInitialized) return;
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
@@ -978,17 +1738,10 @@
             initAtgcRows();
             resizeBacteriaCanvas();
             initBacteria();
-            
-            if (window.innerWidth < 950) {
-                dnaStructure.position.x = 0;
-            } else {
-                dnaStructure.position.x = 16;
-            }
-        });
-
-        if (window.innerWidth < 950) {
-            dnaStructure.position.x = 0;
+            dnaStructure.position.x = window.innerWidth < 950 ? 0 : 16;
         }
+
+        window.addEventListener('resize', handleHudResize);
     </script>
 </body>
 </html>
