@@ -463,7 +463,7 @@
 
                 <div class="flex items-center gap-2.5">
                     <button onclick="toggleLabAudio(this)" class="font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 hover:border-mintNeon px-3 py-1.5 rounded-full transition-colors">
-                        🔊 SFX ON
+                        🔊 AUDIO ON
                     </button>
                     <div class="hidden sm:flex items-center gap-2 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 px-3 py-1.5 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-mintNeon animate-pulse"></span>
@@ -981,7 +981,7 @@
 
                 <div class="flex items-center gap-3">
                     <button onclick="toggleLabAudio(this)" class="font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 hover:border-mintNeon px-3 py-1.5 rounded-full transition-colors">
-                        🔊 SFX ON
+                        🔊 AUDIO ON
                     </button>
                     <button onclick="openHudDossier('home-view')" class="font-mono text-xs text-slate-300 hover:text-mintNeon transition-colors">
                         Full Portfolio ↗
@@ -2174,17 +2174,38 @@
         window.addEventListener('resize', handleHudResize);
 
         /* =========================================================
-           WEB AUDIO API HOVER TONE SYNTHESIZER
+           WEB AUDIO API: RELAXING CONTINUOUS MELODY (FROM 0) + CURSOR TONES
            ========================================================= */
-        (function initHoverAudio() {
+        (function initAudioSystem() {
             let audioCtx = null;
             let isMuted = false;
             let lastPlayed = 0;
 
-            const scale = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+            // Ambient Drone & Slow Melody State
+            let ambientStarted = false;
+            let ambientMasterGain = null;
+            let melodyTimer = null;
+            let melodyStep = 0;
+
+            // Warm Cmaj9 / Fmaj7#11 ambient harmonic frequencies (Hz)
+            const padChordFreqs = [130.81, 196.00, 246.94, 293.66]; // C3, G3, B3, D4
+            // Soothing, slow-breathing upper melody notes (Hz)
+            const relaxingMelody = [
+                523.25, // C5
+                659.25, // E5
+                587.33, // D5
+                493.88, // B4
+                440.00, // A4
+                587.33, // D5
+                659.25, // E5
+                783.99  // G5
+            ];
+
+            // Hover cursor pentatonic scale (preserved exactly)
+            const cursorScale = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
             let noteIndex = 0;
 
-            function unlockAudio() {
+            function ensureAudioContext() {
                 if (!audioCtx) {
                     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                     if (AudioContextClass) audioCtx = new AudioContextClass();
@@ -2194,14 +2215,102 @@
                 }
             }
 
+            // Starts continuous ambient pad + slow melodic notes rising smoothly from 0
+            function startAmbientSoundscape() {
+                if (ambientStarted || !audioCtx || isMuted) return;
+                ambientStarted = true;
+
+                const now = audioCtx.currentTime;
+
+                // Master gain starts at 0 (0.0001 for exponential ramp) and rises smoothly over 4.5s
+                ambientMasterGain = audioCtx.createGain();
+                ambientMasterGain.gain.setValueAtTime(0.0001, now);
+                ambientMasterGain.gain.linearRampToValueAtTime(0.032, now + 4.5);
+
+                // Warm low-pass filter to keep the drone velvet-soft and relaxing
+                const warmFilter = audioCtx.createBiquadFilter();
+                warmFilter.type = 'lowpass';
+                warmFilter.frequency.setValueAtTime(360, now);
+                warmFilter.Q.setValueAtTime(0.7, now);
+
+                ambientMasterGain.connect(warmFilter);
+                warmFilter.connect(audioCtx.destination);
+
+                // Create continuous, gently detuned warm oscillators
+                padChordFreqs.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const voiceGain = audioCtx.createGain();
+
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    // Subtle analog chorus detune
+                    osc.detune.setValueAtTime((idx - 1.5) * 4.5, now);
+
+                    // Lower voices slightly fuller, higher voices lighter
+                    voiceGain.gain.setValueAtTime(idx === 0 ? 0.42 : 0.22, now);
+
+                    osc.connect(voiceGain);
+                    voiceGain.connect(ambientMasterGain);
+                    osc.start(now);
+                });
+
+                // Slow, meditative bell-like melodic notes floating above the continuous pad
+                function triggerNextMelodyNote() {
+                    if (!audioCtx || isMuted || audioCtx.state !== 'running') return;
+
+                    const t = audioCtx.currentTime;
+                    const noteFreq = relaxingMelody[melodyStep % relaxingMelody.length];
+                    melodyStep++;
+
+                    const mOsc = audioCtx.createOscillator();
+                    const mGain = audioCtx.createGain();
+                    const mFilter = audioCtx.createBiquadFilter();
+
+                    mOsc.type = 'sine';
+                    mOsc.frequency.setValueAtTime(noteFreq, t);
+
+                    mFilter.type = 'lowpass';
+                    mFilter.frequency.setValueAtTime(900, t);
+
+                    // Long, silky 1.4s attack and 3.8s release so notes bloom from zero
+                    mGain.gain.setValueAtTime(0.0001, t);
+                    mGain.gain.linearRampToValueAtTime(0.018, t + 1.4);
+                    mGain.gain.exponentialRampToValueAtTime(0.0001, t + 5.2);
+
+                    mOsc.connect(mFilter);
+                    mFilter.connect(mGain);
+                    mGain.connect(audioCtx.destination);
+
+                    mOsc.start(t);
+                    mOsc.stop(t + 5.3);
+                }
+
+                // Trigger first gentle melody bloom 1.5s after ambient fade-in begins
+                setTimeout(triggerNextMelodyNote, 1500);
+                melodyTimer = setInterval(triggerNextMelodyNote, 4200);
+            }
+
+            function unlockAndStartAll() {
+                ensureAudioContext();
+                if (audioCtx && audioCtx.state === 'running') {
+                    startAmbientSoundscape();
+                } else if (audioCtx) {
+                    audioCtx.resume().then(() => startAmbientSoundscape());
+                }
+            }
+
+            // Unlock audio and start continuous ambient melody from 0 on first user interaction
             ['pointerdown', 'keydown', 'click'].forEach(evt => {
-                window.addEventListener(evt, unlockAudio, { once: true });
+                window.addEventListener(evt, unlockAndStartAll, { once: true });
             });
 
+            // Preserved cursor hover tone synthesizer
             function playBlockTone(type = 'card') {
                 if (isMuted) return;
-                unlockAudio();
+                ensureAudioContext();
                 if (!audioCtx || audioCtx.state !== 'running') return;
+
+                if (!ambientStarted) startAmbientSoundscape();
 
                 const nowMs = performance.now();
                 if (nowMs - lastPlayed < 65) return;
@@ -2216,7 +2325,7 @@
                     osc.frequency.setValueAtTime(659.25, now);
                     osc.frequency.exponentialRampToValueAtTime(880.00, now + 0.06);
                 } else {
-                    const freq = scale[noteIndex % scale.length];
+                    const freq = cursorScale[noteIndex % cursorScale.length];
                     noteIndex++;
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(freq, now);
@@ -2244,14 +2353,32 @@
                 playBlockTone(isBtn ? 'button' : 'card');
             });
 
-            window.toggleLabAudio = function(btnEl) {
+            window.toggleLabAudio = function() {
                 isMuted = !isMuted;
-                if (!isMuted) {
-                    unlockAudio();
-                    playBlockTone('button');
+                ensureAudioContext();
+
+                if (audioCtx) {
+                    const now = audioCtx.currentTime;
+                    if (isMuted) {
+                        if (ambientMasterGain) {
+                            ambientMasterGain.gain.cancelScheduledValues(now);
+                            ambientMasterGain.gain.setValueAtTime(ambientMasterGain.gain.value, now);
+                            ambientMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.8);
+                        }
+                    } else {
+                        if (!ambientStarted) {
+                            startAmbientSoundscape();
+                        } else if (ambientMasterGain) {
+                            ambientMasterGain.gain.cancelScheduledValues(now);
+                            ambientMasterGain.gain.setValueAtTime(0.0001, now);
+                            ambientMasterGain.gain.linearRampToValueAtTime(0.032, now + 3.0);
+                        }
+                        playBlockTone('button');
+                    }
                 }
+
                 document.querySelectorAll('button[onclick="toggleLabAudio(this)"]').forEach(btn => {
-                    btn.textContent = isMuted ? '🔇 SFX OFF' : '🔊 SFX ON';
+                    btn.textContent = isMuted ? '🔇 AUDIO OFF' : '🔊 AUDIO ON';
                 });
             };
         })();
