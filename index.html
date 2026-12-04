@@ -29,7 +29,7 @@
     </script>
     <style>
         /* =========================================================
-           GLOBAL & LANDING PAGE STYLES
+           GLOBAL, CUSTOM TRIANGLE CURSOR & LANDING PAGE STYLES
            ========================================================= */
         * {
             box-sizing: border-box;
@@ -40,6 +40,24 @@
             font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
             margin: 0;
+        }
+
+        /* Hide native cursor on fine-pointer (mouse/trackpad) devices */
+        @media (pointer: fine) {
+            body, a, button, input, select, textarea {
+                cursor: none !important;
+            }
+        }
+
+        /* Full-viewport overlay canvas for Triangle Cursor & DNA Fragments */
+        #dna-cursor-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
         }
 
         .bg-grid-pattern {
@@ -95,7 +113,7 @@
         }
 
         /* =========================================================
-           LEGACY 3D RADIATION GENOMICS HUD DOSSIER STYLES (SCOPED)
+           FLAT RADIATION GENOMICS HUD DOSSIER STYLES (NO 3D)
            ========================================================= */
         #hud-dossier-mode {
             display: none;
@@ -105,18 +123,17 @@
             padding: 40px 20px;
             min-height: 100vh;
             position: relative;
-            perspective: 1400px;
         }
         #hud-dossier-mode.active-mode {
             display: block;
-            animation: hudFadeIn 0.45s ease-out;
+            animation: hudFadeIn 0.4s ease-out;
         }
         @keyframes hudFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
 
-        #canvas-container-dna, #canvas-container-binary, #canvas-container-atgc, #canvas-container-bacteria {
+        #canvas-container-dna, #canvas-container-binary, #canvas-container-atgc, #canvas-container-bacteria, #canvas-container-lab {
             position: fixed;
             top: 0;
             left: 0;
@@ -130,7 +147,8 @@
         #canvas-container-dna.active-bg,
         #canvas-container-binary.active-bg,
         #canvas-container-atgc.active-bg,
-        #canvas-container-bacteria.active-bg {
+        #canvas-container-bacteria.active-bg,
+        #canvas-container-lab.active-bg {
             opacity: 0.85;
         }
 
@@ -141,35 +159,30 @@
             margin: 0 auto;
             border: 1px solid rgba(168, 85, 247, 0.35);
             border-radius: 12px;
-            background: rgba(3, 5, 13, 0.72);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: rgba(3, 5, 13, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 35px;
-            box-shadow: 0 0 50px rgba(168, 85, 247, 0.08), inset 0 0 25px rgba(16, 185, 129, 0.01);
-            transform-style: preserve-3d;
-            transform: rotateX(0deg) rotateY(0deg);
-            will-change: transform;
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.08), inset 0 0 25px rgba(16, 185, 129, 0.02);
         }
 
         .terminal-nav {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 25px;
             flex-wrap: wrap;
-            transform: translateZ(25px);
         }
         .nav-btn {
             background: rgba(168, 85, 247, 0.08);
             border: 1px solid rgba(168, 85, 247, 0.3);
             color: #c084fc;
-            padding: 10px 18px;
+            padding: 9px 14px;
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-family: 'Courier New', Courier, monospace;
-            cursor: pointer;
             transition: all 0.2s;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
         }
         .nav-btn:hover, .nav-btn.active {
             background: rgba(16, 185, 129, 0.15);
@@ -187,26 +200,24 @@
 
         .page-view {
             display: none;
-            transform-style: preserve-3d;
         }
         .page-view.active-view {
             display: block;
-            animation: fadeIn 0.4s ease-in-out;
+            animation: fadeIn 0.35s ease-in-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px) translateZ(0px); }
-            to { opacity: 1; transform: translateY(0) translateZ(0px); }
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .terminal-header {
-            background: rgba(6, 8, 16, 0.75);
+            background: rgba(6, 8, 16, 0.82);
             border: 1px solid rgba(168, 85, 247, 0.35);
             padding: 25px;
             border-radius: 8px;
             margin-bottom: 30px;
             position: relative;
-            transform: translateZ(35px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
         .terminal-header::before {
             content: "RADIATION GENOMICS PIPELINE // SECURE CORE";
@@ -279,7 +290,6 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-            transform-style: preserve-3d;
         }
         @media (max-width: 900px) {
             .matrix-grid { grid-template-columns: 1fr; }
@@ -289,21 +299,20 @@
         @media (max-width: 900px) { .span-2, .span-3 { grid-column: span 1; } }
 
         .hud-card {
-            background: rgba(10, 8, 20, 0.8);
+            background: rgba(10, 8, 20, 0.85);
             border: 1px solid rgba(168, 85, 247, 0.25);
             border-radius: 8px;
             padding: 25px;
             position: relative;
-            transform: translateZ(20px);
-            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
         }
         .hud-card:hover {
             border-color: #a855f7;
-            background: rgba(16, 12, 30, 0.95);
-            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3);
-            transform: translateZ(45px) scale(1.01);
+            background: rgba(16, 12, 30, 0.96);
+            box-shadow: 0 12px 32px rgba(168, 85, 247, 0.22);
+            transform: translateY(-2px);
         }
         .hud-card h3 {
             font-size: 1.1rem;
@@ -387,7 +396,6 @@
             padding: 6px 12px;
             border-radius: 4px;
             font-size: 0.78rem;
-            cursor: default;
             transition: all 0.2s;
         }
         .chip-badge:hover {
@@ -413,9 +421,55 @@
             border-color: rgba(168, 85, 247, 0.35);
             color: #c084fc;
         }
+        .status-tag.testing {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+        }
+
+        /* Hypothesis Lab Form Inputs */
+        .lab-input, .lab-textarea, .lab-select {
+            width: 100%;
+            background: rgba(3, 5, 13, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .lab-input:focus, .lab-textarea:focus, .lab-select:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+        }
+        .lab-submit-btn {
+            width: 100%;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid #10b981;
+            color: #34d399;
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .lab-submit-btn:hover {
+            background: #10b981;
+            color: #03050d;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
+        }
     </style>
 </head>
 <body class="bg-obsidian text-slate-200 antialiased selection:bg-emerald-500 selection:text-obsidian">
+
+    <!-- Custom Aesthetic Triangle Cursor + DNA Fragment Emitter Canvas -->
+    <canvas id="dna-cursor-canvas"></canvas>
 
     <!-- =====================================================================
          MODE 1: MODERN HACKER / BUILDER LANDING PAGE
@@ -429,12 +483,13 @@
                     <span class="font-bold">MAYANK</span><span class="font-mono italic text-mintNeon font-normal">//SINGH</span>
                 </a>
 
-                <div class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider text-slate-300">
+                <div class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-slate-300">
                     <a href="#showcase" class="hover:text-mintNeon transition-colors">Showcase</a>
                     <a href="#about" class="hover:text-mintNeon transition-colors">Terminal</a>
                     <a href="#pillars" class="hover:text-mintNeon transition-colors">Focus</a>
                     <a href="#wins" class="hover:text-mintNeon transition-colors">Wins &amp; Papers</a>
-                    <button onclick="openHudDossier('home-view')" class="text-mintNeon hover:underline cursor-pointer">Full Dossier ↗</button>
+                    <button onclick="openHudDossier('lab-view')" class="text-amber-300 hover:text-mintNeon transition-colors">Mayank's Lab ⚗️</button>
+                    <button onclick="openHudDossier('home-view')" class="text-mintNeon hover:underline">Full Dossier ↗</button>
                 </div>
 
                 <div class="flex items-center gap-2 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 px-3 py-1.5 rounded-full">
@@ -463,8 +518,12 @@
                             <span>Step inside</span>
                             <span>↘</span>
                         </a>
-                        <button onclick="openHudDossier('home-view')" class="inline-flex items-center gap-2 border border-emerald-400/35 hover:border-mintNeon text-mintNeon hover:bg-emerald-950/60 font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/30 cursor-pointer">
-                            <span>Open Full 3D Research Dossier</span>
+                        <button onclick="openHudDossier('lab-view')" class="inline-flex items-center gap-2 border border-amber-400/40 hover:border-mintNeon text-amber-300 hover:text-mintNeon font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/40">
+                            <span>Mayank's Lab // Hypotheses</span>
+                            <span>⚗️</span>
+                        </button>
+                        <button onclick="openHudDossier('home-view')" class="inline-flex items-center gap-2 border border-emerald-400/35 hover:border-mintNeon text-mintNeon hover:bg-emerald-950/60 font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/30">
+                            <span>Full Research Dossier</span>
                             <span>→</span>
                         </button>
                     </div>
@@ -510,10 +569,10 @@
                             </div>
 
                             <div class="flex items-center gap-2 shrink-0">
-                                <button id="prev-btn" aria-label="Previous slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-obsidian/90 border border-emerald-400/30 hover:border-mintNeon text-mintNeon transition-colors cursor-pointer">
+                                <button id="prev-btn" aria-label="Previous slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-obsidian/90 border border-emerald-400/30 hover:border-mintNeon text-mintNeon transition-colors">
                                     ← PREV
                                 </button>
-                                <button id="next-btn" aria-label="Next slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-emeraldNeon hover:bg-mintNeon text-obsidian font-bold transition-colors cursor-pointer">
+                                <button id="next-btn" aria-label="Next slide" class="font-mono text-xs px-4 py-2.5 rounded-lg bg-emeraldNeon hover:bg-mintNeon text-obsidian font-bold transition-colors">
                                     NEXT →
                                 </button>
                             </div>
@@ -582,7 +641,7 @@
                                 </div>
                                 <div>
                                     <div class="text-mintNeon">$ ls focus/</div>
-                                    <div class="text-emerald-300 pl-2">radiobiology/  uncertainty-quantification/  tcga-multiomics/  hackathons/</div>
+                                    <div class="text-emerald-300 pl-2">radiobiology/  uncertainty-quantification/  tcga-multiomics/  mayanks-lab/</div>
                                 </div>
                                 <div>
                                     <div class="text-mintNeon">$ git log --oneline -3</div>
@@ -597,15 +656,15 @@
                             <div class="px-5 py-3.5 bg-[#07110d] border-t border-emerald-400/15 font-mono text-xs sm:text-sm">
                                 <form id="terminal-form" class="flex items-center gap-2">
                                     <span class="text-mintNeon font-bold">$</span>
-                                    <input id="terminal-input" type="text" autocomplete="off" placeholder="Type 'help', 'achievements', 'stack', or 'dossier'..." class="bg-transparent border-none outline-none text-white w-full placeholder:text-slate-600">
+                                    <input id="terminal-input" type="text" autocomplete="off" placeholder="Type 'help', 'lab', 'achievements', 'stack', or 'dossier'..." class="bg-transparent border-none outline-none text-white w-full placeholder:text-slate-600">
                                     <span class="cursor-blink shrink-0"></span>
                                 </form>
                                 <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-emerald-400/10">
                                     <span class="text-[11px] text-slate-500 mr-1">Quick run:</span>
-                                    <button type="button" onclick="runDemoCmd('help')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">help</button>
-                                    <button type="button" onclick="runDemoCmd('achievements')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">achievements</button>
-                                    <button type="button" onclick="runDemoCmd('stack')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">stack</button>
-                                    <button type="button" onclick="runDemoCmd('dossier')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon cursor-pointer">dossier</button>
+                                    <button type="button" onclick="runDemoCmd('help')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon">help</button>
+                                    <button type="button" onclick="runDemoCmd('lab')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-amber-300 border border-amber-400/30 hover:border-mintNeon">lab</button>
+                                    <button type="button" onclick="runDemoCmd('achievements')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon">achievements</button>
+                                    <button type="button" onclick="runDemoCmd('dossier')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-mintNeon border border-emerald-400/20 hover:border-mintNeon">dossier</button>
                                 </div>
                             </div>
                         </div>
@@ -829,7 +888,7 @@
             </div>
         </section>
 
-        <!-- 7. Move Forward CTA -> Opens Full 3D HUD Dossier + Collaboration Signup -->
+        <!-- 7. Move Forward CTA -> Opens Full HUD Dossier + Collaboration Signup -->
         <section id="connect" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern">
             <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
 
@@ -839,21 +898,22 @@
                         <div class="max-w-2xl">
                             <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*MOVE FORWARD // FULL ACADEMIC &amp; LAB ARCHIVE*</p>
                             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-                                Explore the complete 3D Radiation Genomics Dossier.
+                                Explore the complete Radiation Genomics Dossier &amp; Hypothesis Lab.
                             </h2>
                             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                                Dive into the interactive 4-module terminal archive featuring full academic credentials, every peer-reviewed manuscript and PROSPERO protocol, wet/dry laboratory logs, grants, and live Three.js DNA &amp; cellular visualizations.
+                                Dive into the interactive 5-module terminal archive featuring full academic credentials, every peer-reviewed manuscript and PROSPERO protocol, wet/dry laboratory logs, grants, and <strong>Mayank's Lab</strong> where working hypotheses and falsification protocols are proposed and tested.
                             </p>
                         </div>
 
                         <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                            <button onclick="openHudDossier('home-view')" class="inline-flex items-center justify-center gap-3 bg-emeraldNeon hover:bg-mintNeon text-obsidian font-mono font-bold text-sm px-7 py-4 rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.35)] cursor-pointer">
+                            <button onclick="openHudDossier('home-view')" class="inline-flex items-center justify-center gap-3 bg-emeraldNeon hover:bg-mintNeon text-obsidian font-mono font-bold text-sm px-7 py-4 rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.35)]">
                                 <span>MOVE FORWARD: FULL DOSSIER</span>
                                 <span>→</span>
                             </button>
-                            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
-                                <button onclick="openHudDossier('projects-view')" class="px-3 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon cursor-pointer">02 // Papers</button>
-                                <button onclick="openHudDossier('experience-view')" class="px-3 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon cursor-pointer">03 // Labs</button>
+                            <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                                <button onclick="openHudDossier('projects-view')" class="px-2.5 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon">02 // Papers</button>
+                                <button onclick="openHudDossier('experience-view')" class="px-2.5 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon">03 // Labs</button>
+                                <button onclick="openHudDossier('lab-view')" class="px-2.5 py-2 rounded-lg bg-obsidian/80 border border-amber-400/35 hover:border-mintNeon text-amber-300">05 // Lab ⚗️</button>
                             </div>
                         </div>
                     </div>
@@ -880,7 +940,7 @@
                         >
                         <button 
                             type="submit" 
-                            class="bg-emerald-950 hover:bg-emerald-900 border border-mintNeon/50 text-mintNeon font-mono font-bold text-sm px-6 py-3 rounded-lg transition-colors shrink-0 cursor-pointer"
+                            class="bg-emerald-950 hover:bg-emerald-900 border border-mintNeon/50 text-mintNeon font-mono font-bold text-sm px-6 py-3 rounded-lg transition-colors shrink-0"
                         >
                             Connect ↗
                         </button>
@@ -924,12 +984,14 @@
 
 
     <!-- =====================================================================
-         MODE 2: FULL 3D RADIATION GENOMICS HUD DOSSIER (ALL ORIGINAL DATA)
+         MODE 2: FULL RADIATION GENOMICS HUD DOSSIER (FLAT 2D + MAYANK'S LAB)
          ===================================================================== -->
     <div id="hud-dossier-mode">
 
-        <!-- Canvas Containers -->
-        <div id="canvas-container-dna" class="active-bg"></div>
+        <!-- 2D Ambient Canvas Containers -->
+        <div id="canvas-container-dna" class="active-bg">
+            <canvas id="dna2d-canvas"></canvas>
+        </div>
         <div id="canvas-container-binary">
             <canvas id="matrix-canvas"></canvas>
         </div>
@@ -939,15 +1001,19 @@
         <div id="canvas-container-bacteria">
             <canvas id="bacteria-canvas"></canvas>
         </div>
+        <div id="canvas-container-lab">
+            <canvas id="lab-canvas"></canvas>
+        </div>
 
         <div class="hud-wrapper">
 
             <!-- Terminal Navigation Bar -->
             <nav class="terminal-nav">
-                <button id="btn-home-view" class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRODUCTION &amp; EDUCATION]</button>
+                <button id="btn-home-view" class="nav-btn active" onclick="switchView('home-view', this)">[01 // INTRO &amp; EDU]</button>
                 <button id="btn-projects-view" class="nav-btn" onclick="switchView('projects-view', this)">[02 // RESEARCH &amp; PROJECTS]</button>
                 <button id="btn-experience-view" class="nav-btn" onclick="switchView('experience-view', this)">[03 // EXPERIENCE &amp; LABS]</button>
                 <button id="btn-grants-view" class="nav-btn" onclick="switchView('grants-view', this)">[04 // TRAINING &amp; HONORS]</button>
+                <button id="btn-lab-view" class="nav-btn" onclick="switchView('lab-view', this)">[05 // MAYANK'S LAB]</button>
                 <button class="nav-btn return-btn" onclick="closeHudDossier()">[← LANDING PAGE]</button>
             </nav>
 
@@ -1251,6 +1317,113 @@
                 </main>
             </div>
 
+            <!-- PAGE 5: MAYANK'S LAB (HYPOTHESIS INCUBATOR & FALSIFICATION SANDBOX) -->
+            <div id="lab-view" class="page-view">
+                <header class="terminal-header">
+                    <h1 class="matrix-title">MAYANK'S LAB // HYPOTHESIS &amp; PROTOCOL SANDBOX</h1>
+                    <div class="typewriter-sub">Initializing open scientific hypotheses, falsification bounds &amp; pre-registrations... Status: EXPERIMENTAL</div>
+                </header>
+                <main class="matrix-grid">
+
+                    <!-- Left 2 Columns: Active Hypothesis Stream -->
+                    <section class="hud-card span-2">
+                        <h3>Active Hypothesis Registry [PRE-REGISTERED &amp; IN-SILICO]</h3>
+                        <div id="hypothesis-stream">
+
+                            <div class="stream-node">
+                                <div class="node-meta">HYP_01 // EMERGENCY BIODOSIMETRY &amp; TRANSCRIPTOMICS <span class="status-tag">VALIDATED IN-SILICO</span></div>
+                                <div class="node-header">Minimal 4-Gene p53 Core Panel Parity vs. High-Dimensional ML</div>
+                                <div class="node-data">
+                                    <ul>
+                                        <li><strong>Hypothesis (H₁):</strong> A parsimonious 4-gene p53 transcriptional core (<em>CDKN1A, BAX, CCNG1, GADD45A</em>) achieves non-inferior acute radiation dose classification (AUROC within ±0.02) compared to regularized high-dimensional models across independent peripheral blood cohorts.</li>
+                                        <li><strong>Falsification Criterion:</strong> Reject if penalized multi-gene LASSO/XGBoost signatures exceed the 4-gene panel by &gt;0.05 AUROC on held-out cross-platform cohorts (microarray → RNA-seq).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="stream-node">
+                                <div class="node-meta">HYP_02 // UNCERTAINTY QUANTIFICATION &amp; DOMAIN SHIFT <span class="status-tag review">FORMAL BOUND</span></div>
+                                <div class="node-header">Discrimination–Calibration Decoupling Under Cross-Platform Transcriptomic Transfer</div>
+                                <div class="node-data">
+                                    <ul>
+                                        <li><strong>Hypothesis (H₁):</strong> Rank-order discrimination (AUROC) can remain invariant (&gt;0.90) during cross-platform transcriptomic transfer while expected calibration error (ECE) and conformal prediction intervals collapse due to affine batch/platform scaling.</li>
+                                        <li><strong>Falsification Criterion:</strong> Test via paired microarray/RNA-seq radiation cohorts (NCBI GEO) and Broad DepMap vs. NCI-60 CellMiner gene harmonization (17,623 HGNC genes).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="stream-node">
+                                <div class="node-meta">HYP_03 // TRACK-STRUCTURE BIOPHYSICS <span class="status-tag testing">SIMULATION ACTIVE</span></div>
+                                <div class="node-header">LET-Dependent Radiolysis Coupling to Chromatin Compartmentalization</div>
+                                <div class="node-data">
+                                    <ul>
+                                        <li><strong>Hypothesis (H₁):</strong> High-LET ion tracks induce clustered hydroxyl radical nanodomains that disrupt topologically associating domain (TAD) boundaries faster than low-LET sparse ionization at equivalent absorbed dose, driving delayed 24h residual γ-H2AX foci kinetics.</li>
+                                        <li><strong>Dataset / Benchmark:</strong> PIDE 3.4 particle irradiation database coupled with track-structure radiolysis descriptors.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="stream-node">
+                                <div class="node-meta">HYP_04 // CLINICAL ONCOLOGY &amp; MULTI-OMICS <span class="status-tag testing">PROTOCOL ACTIVE</span></div>
+                                <div class="node-header">Bypass Pathway Convergence in Next-Generation EGFR/ALK TKI Resistance</div>
+                                <div class="node-data">
+                                    <ul>
+                                        <li><strong>Hypothesis (H₁):</strong> Acquired resistance to 3rd/4th-generation EGFR/ALK inhibitors in NSCLC converges on reproducible transcriptomic-methylation state transitions detectable prior to radiographic progression.</li>
+                                        <li><strong>Protocol:</strong> Registered systematic review (PROSPERO CRD420251137501) paired with TCGA multi-omics stratification.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Right Column: Interactive Hypothesis Proposal Console -->
+                    <section class="hud-card">
+                        <h3>Propose / Log Hypothesis</h3>
+                        <p style="font-size: 0.82rem; color: #9ca3af; line-height: 1.5; margin-bottom: 16px;">
+                            Draft a new working hypothesis, define its falsification metric, and append it directly to the live lab registry.
+                        </p>
+
+                        <form id="hypothesis-form">
+                            <label class="skill-group-label" for="hyp-domain">Research Domain</label>
+                            <select id="hyp-domain" class="lab-select">
+                                <option value="COMPUTATIONAL RADIOBIOLOGY">Computational Radiobiology</option>
+                                <option value="UNCERTAINTY QUANTIFICATION">Uncertainty Quantification</option>
+                                <option value="MULTI-OMICS / TCGA">Multi-Omics / TCGA</option>
+                                <option value="TRACK-STRUCTURE BIOPHYSICS">Track-Structure Biophysics</option>
+                                <option value="CLINICAL TELEMETRY / AI">Clinical Telemetry / AI</option>
+                            </select>
+
+                            <label class="skill-group-label" for="hyp-title">Hypothesis Title</label>
+                            <input id="hyp-title" type="text" required placeholder="e.g., Conformal Prediction Bounds for LET Transfer" class="lab-input">
+
+                            <label class="skill-group-label" for="hyp-statement">Testable Claim (H₁)</label>
+                            <textarea id="hyp-statement" rows="3" required placeholder="State the measurable mechanism or model behavior..." class="lab-textarea"></textarea>
+
+                            <label class="skill-group-label" for="hyp-falsify">Falsification / Dataset</label>
+                            <input id="hyp-falsify" type="text" required placeholder="e.g., Reject if ECE > 0.15 on PIDE 3.4" class="lab-input">
+
+                            <button type="submit" class="lab-submit-btn">+ Commit to Lab Log</button>
+                        </form>
+
+                        <div id="hyp-toast" style="display: none; margin-top: 12px; font-size: 0.78rem; color: #34d399; border: 1px solid rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); padding: 8px 10px; border-radius: 5px;">
+                            ✓ Hypothesis committed to Mayank's Lab registry.
+                        </div>
+
+                        <div style="margin-top: 22px; padding-top: 14px; border-top: 1px dashed rgba(168,85,247,0.25);">
+                            <div class="skill-group-label">Open Collaboration</div>
+                            <p style="font-size: 0.8rem; color: #9ca3af; line-height: 1.5; margin-bottom: 10px;">
+                                Want to co-test a hypothesis or request a 1-page proposal?
+                            </p>
+                            <a href="mailto:mayanksr2728@gmail.com?subject=Hypothesis%20Collaboration%20//%20Mayank's%20Lab" style="display: inline-block; font-size: 0.78rem; color: #c084fc; text-decoration: none; border-bottom: 1px solid #c084fc;">
+                                → Dispatch via mayanksr2728@gmail.com
+                            </a>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+
             <!-- FOOTER: PROFILE IDENTIFIER -->
             <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(168, 85, 247, 0.25); text-align: center;">
                 <div style="display: inline-block; padding: 4px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 50%; box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); background: rgba(10, 8, 20, 0.8);">
@@ -1264,12 +1437,206 @@
         </div>
     </div> <!-- END #hud-dossier-mode -->
 
-    <!-- Three.js for 3D DNA Helix in Dossier Mode -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
     <script>
         /* =========================================================
-           MODE SWITCHING (LANDING PAGE <-> 3D HUD DOSSIER)
+           CUSTOM TRIANGLE CURSOR & SCATTERING DNA FRAGMENT EMITTER
+           ========================================================= */
+        (function initTriangleDnaCursor() {
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+            const canvas = document.getElementById('dna-cursor-canvas');
+            if (!isFinePointer || !canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const mouse = { x: -200, y: -200, prevX: -200, prevY: -200, active: false };
+            let cursorAngle = -Math.PI / 4; // Default sleek upward-left tilt
+            let isHoveringInteractive = false;
+            let isClicking = false;
+
+            const dnaBases = ['A', 'T', 'G', 'C', 'A≡T', 'G≡C', '5′', '3′'];
+            const fragments = [];
+
+            function spawnDnaFragments(tipX, tipY, moveAngle, speed) {
+                const count = Math.min(4, Math.max(1, Math.floor(speed / 6)));
+                for (let i = 0; i < count; i++) {
+                    // Scatter backward/outward from the triangle tip
+                    const spread = (Math.random() - 0.5) * 1.65;
+                    const ejectAngle = moveAngle + Math.PI + spread;
+                    const ejectSpeed = 1.2 + Math.random() * 2.8 + Math.min(speed * 0.08, 2.5);
+                    const isBaseLetter = Math.random() > 0.38;
+
+                    fragments.push({
+                        x: tipX + (Math.random() - 0.5) * 4,
+                        y: tipY + (Math.random() - 0.5) * 4,
+                        vx: Math.cos(ejectAngle) * ejectSpeed,
+                        vy: Math.sin(ejectAngle) * ejectSpeed,
+                        life: 1.0,
+                        decay: 0.018 + Math.random() * 0.016,
+                        rotation: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.14,
+                        scale: 0.75 + Math.random() * 0.55,
+                        isBaseLetter: isBaseLetter,
+                        label: dnaBases[Math.floor(Math.random() * dnaBases.length)],
+                        color: Math.random() > 0.35 ? '#34d399' : '#c084fc', // Mint emerald & radiobiology violet
+                        rungColor: Math.random() > 0.5 ? '#10b981' : '#a855f7'
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+
+                if (!mouse.active) {
+                    mouse.prevX = mouse.x;
+                    mouse.prevY = mouse.y;
+                    mouse.active = true;
+                }
+
+                const dx = mouse.x - mouse.prevX;
+                const dy = mouse.y - mouse.prevY;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist > 1.5) {
+                    // Smoothly orient triangle nose toward movement direction
+                    const targetAngle = Math.atan2(dy, dx);
+                    let diff = targetAngle - cursorAngle;
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+                    cursorAngle += diff * 0.32;
+
+                    // Tip of the triangle is at (mouse.x, mouse.y)
+                    spawnDnaFragments(mouse.x, mouse.y, targetAngle, dist);
+                }
+
+                mouse.prevX = mouse.x;
+                mouse.prevY = mouse.y;
+
+                // Detect interactive elements for subtle reticle expansion
+                const target = e.target;
+                isHoveringInteractive = !!(target && target.closest('a, button, input, select, textarea'));
+            });
+
+            window.addEventListener('mousedown', () => {
+                isClicking = true;
+                if (mouse.active) {
+                    for (let i = 0; i < 10; i++) {
+                        spawnDnaFragments(mouse.x, mouse.y, (Math.PI * 2 * i) / 10, 18);
+                    }
+                }
+            });
+            window.addEventListener('mouseup', () => { isClicking = false; });
+            document.addEventListener('mouseleave', () => { mouse.active = false; });
+
+            function drawDnaFragment(f) {
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+                ctx.scale(f.scale, f.scale);
+                ctx.globalAlpha = Math.max(0, f.life);
+
+                if (f.isBaseLetter) {
+                    ctx.font = 'bold 11px "JetBrains Mono", monospace';
+                    ctx.fillStyle = f.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = f.color;
+                    ctx.fillText(f.label, -4, 4);
+                } else {
+                    // Mini double-helix base-pair rung (two phosphate nodes + hydrogen bond bridge)
+                    ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-7, 0);
+                    ctx.lineTo(7, 0);
+                    ctx.stroke();
+
+                    ctx.fillStyle = f.color;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = f.color;
+                    ctx.beginPath();
+                    ctx.arc(-7, 0, 2.1, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = f.rungColor;
+                    ctx.beginPath();
+                    ctx.arc(7, 0, 2.1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            function drawTriangleCursor() {
+                if (!mouse.active) return;
+
+                ctx.save();
+                ctx.translate(mouse.x, mouse.y);
+                ctx.rotate(cursorAngle);
+
+                const scale = isClicking ? 0.84 : (isHoveringInteractive ? 1.22 : 1.0);
+                ctx.scale(scale, scale);
+
+                // Triangle geometry: nose tip sits right at (0, 0) for pinpoint clicking accuracy
+                ctx.beginPath();
+                ctx.moveTo(0, 0);         // Sharp tip
+                ctx.lineTo(-20, -8);      // Left wing
+                ctx.lineTo(-15, 0);       // Inner chevron notch
+                ctx.lineTo(-20, 8);       // Right wing
+                ctx.closePath();
+
+                ctx.fillStyle = isHoveringInteractive ? 'rgba(52, 211, 153, 0.35)' : 'rgba(16, 185, 129, 0.22)';
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#34d399';
+                ctx.fill();
+
+                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = '#34d399';
+                ctx.stroke();
+
+                // Glowing emitter core at the triangle tip
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderLoop() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = fragments.length - 1; i >= 0; i--) {
+                    const f = fragments[i];
+                    f.x += f.vx;
+                    f.y += f.vy;
+                    f.vx *= 0.96;
+                    f.vy *= 0.96;
+                    f.rotation += f.vRot;
+                    f.life -= f.decay;
+
+                    if (f.life <= 0) {
+                        fragments.splice(i, 1);
+                    } else {
+                        drawDnaFragment(f);
+                    }
+                }
+
+                drawTriangleCursor();
+                requestAnimationFrame(renderLoop);
+            }
+
+            renderLoop();
+        })();
+
+        /* =========================================================
+           MODE SWITCHING (LANDING PAGE <-> HUD DOSSIER)
            ========================================================= */
         let hudInitialized = false;
 
@@ -1281,6 +1648,7 @@
 
             if (!hudInitialized) {
                 initHudCanvases();
+                loadSavedHypotheses();
                 hudInitialized = true;
             } else {
                 handleHudResize();
@@ -1345,7 +1713,7 @@
             thumbsContainer.innerHTML = slides.map((slide, idx) => `
                 <button 
                     onclick="goToSlide(${idx})" 
-                    class="group text-left rounded-lg overflow-hidden border transition-all cursor-pointer ${idx === currentSlide ? 'border-mintNeon ring-1 ring-mintNeon bg-emerald-950/60' : 'border-emerald-400/15 bg-obsidian/70 opacity-65 hover:opacity-100'}"
+                    class="group text-left rounded-lg overflow-hidden border transition-all ${idx === currentSlide ? 'border-mintNeon ring-1 ring-mintNeon bg-emerald-950/60' : 'border-emerald-400/15 bg-obsidian/70 opacity-65 hover:opacity-100'}"
                 >
                     <div class="h-12 sm:h-16 overflow-hidden">
                         <img src="${slide.img}" alt="${slide.thumbLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -1381,7 +1749,7 @@
         const terminalInput = document.getElementById('terminal-input');
 
         const commands = {
-            help: "Available commands: achievements, stack, education, contact, dossier, clear",
+            help: "Available commands: lab, achievements, stack, education, contact, dossier, clear",
             achievements: "→ 1st Place IEEE Day National Hackathon (₹40,000 Grant) | Global Rank 1230 (National 121) IEEEXtreme | 2nd Runner-Up HackCBS 9.0 | MIT URTC 2026, WorldCUR 2027 & APS Summit 2027 Accepted.",
             stack: "→ Python (pandas, scikit-learn, XGBoost), R (Bioconductor), C/C++, Bash/Linux, Git, LASSO & Gradient Boosting, TCGA Harmonization.",
             education: "→ B.Tech CSE (AI & ML) @ JSS University (2030) | B.S. Health Sciences @ UoPeople (3.78 GPA, 2027) | Genomic Data Science @ Johns Hopkins (94%).",
@@ -1405,8 +1773,13 @@
                 return;
             }
             if (clean === 'dossier') {
-                appendTerminalLine(clean, 'Launching 3D Radiation Genomics Dossier...');
+                appendTerminalLine(clean, 'Launching Radiation Genomics Dossier...');
                 setTimeout(() => openHudDossier('home-view'), 300);
+                return;
+            }
+            if (clean === 'lab') {
+                appendTerminalLine(clean, "Opening Mayank's Lab // Hypothesis & Protocol Sandbox...");
+                setTimeout(() => openHudDossier('lab-view'), 300);
                 return;
             }
             const reply = commands[clean] || `Command not found: '${clean}'. Type 'help' for valid commands.`;
@@ -1434,26 +1807,67 @@
         });
 
         /* =========================================================
-           LEGACY 3D HUD DOSSIER VIEW SWITCHER & CANVASES
+           MAYANK'S LAB INTERACTIVE HYPOTHESIS PROPOSER
            ========================================================= */
-        const hudWrapper = document.querySelector('.hud-wrapper');
+        const hypothesisForm = document.getElementById('hypothesis-form');
+        const hypothesisStream = document.getElementById('hypothesis-stream');
+        const hypToast = document.getElementById('hyp-toast');
 
-        document.addEventListener('mousemove', (e) => {
-            if (!document.getElementById('hud-dossier-mode').classList.contains('active-mode')) return;
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 60;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 60;
-            hudWrapper.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-        });
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
 
-        document.addEventListener('mouseleave', () => {
-            hudWrapper.style.transition = 'transform 0.5s ease-in-out';
-            hudWrapper.style.transform = `rotateY(0deg) rotateX(0deg)`;
-        });
+        function renderHypothesisNode(item, indexNum) {
+            const node = document.createElement('div');
+            node.className = 'stream-node';
+            node.innerHTML = `
+                <div class="node-meta">HYP_0${indexNum} // ${escapeHtml(item.domain)} <span class="status-tag testing">PROPOSED</span></div>
+                <div class="node-header">${escapeHtml(item.title)}</div>
+                <div class="node-data">
+                    <ul>
+                        <li><strong>Hypothesis (H₁):</strong> ${escapeHtml(item.statement)}</li>
+                        <li><strong>Falsification / Dataset:</strong> ${escapeHtml(item.falsify)}</li>
+                    </ul>
+                </div>
+            `;
+            hypothesisStream.prepend(node);
+        }
 
-        document.addEventListener('mouseenter', () => {
-            hudWrapper.style.transition = 'none';
-        });
+        function loadSavedHypotheses() {
+            const saved = JSON.parse(localStorage.getItem('mayank_lab_hypotheses') || '[]');
+            saved.forEach((item, idx) => {
+                renderHypothesisNode(item, 5 + idx);
+            });
+        }
 
+        if (hypothesisForm) {
+            hypothesisForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const domain = document.getElementById('hyp-domain').value;
+                const title = document.getElementById('hyp-title').value.trim();
+                const statement = document.getElementById('hyp-statement').value.trim();
+                const falsify = document.getElementById('hyp-falsify').value.trim();
+
+                if (!title || !statement || !falsify) return;
+
+                const saved = JSON.parse(localStorage.getItem('mayank_lab_hypotheses') || '[]');
+                const newEntry = { domain, title, statement, falsify };
+                saved.push(newEntry);
+                localStorage.setItem('mayank_lab_hypotheses', JSON.stringify(saved));
+
+                renderHypothesisNode(newEntry, 4 + saved.length);
+                hypothesisForm.reset();
+
+                hypToast.style.display = 'block';
+                setTimeout(() => { hypToast.style.display = 'none'; }, 3500);
+            });
+        }
+
+        /* =========================================================
+           FLAT HUD DOSSIER VIEW SWITCHER & 2D CANVASES (NO 3D)
+           ========================================================= */
         function switchView(viewId, element) {
             const views = document.querySelectorAll('.page-view');
             views.forEach(v => v.classList.remove('active-view'));
@@ -1467,11 +1881,13 @@
             const binaryContainer = document.getElementById('canvas-container-binary');
             const atgcContainer = document.getElementById('canvas-container-atgc');
             const bacteriaContainer = document.getElementById('canvas-container-bacteria');
+            const labContainer = document.getElementById('canvas-container-lab');
 
             dnaContainer.classList.remove('active-bg');
             binaryContainer.classList.remove('active-bg');
             atgcContainer.classList.remove('active-bg');
             bacteriaContainer.classList.remove('active-bg');
+            labContainer.classList.remove('active-bg');
 
             if (viewId === 'home-view') {
                 dnaContainer.classList.add('active-bg');
@@ -1481,96 +1897,60 @@
                 atgcContainer.classList.add('active-bg');
             } else if (viewId === 'grants-view') {
                 bacteriaContainer.classList.add('active-bg');
+            } else if (viewId === 'lab-view') {
+                labContainer.classList.add('active-bg');
             }
         }
 
-        let camera, renderer, dnaStructure, resizeBinaryCanvas, resizeAtgcCanvas, initAtgcRows, resizeBacteriaCanvas, initBacteria;
+        let resizeDna2dCanvas, resizeBinaryCanvas, resizeAtgcCanvas, initAtgcRows, resizeBacteriaCanvas, initBacteria, resizeLabCanvas, initLabNodes;
 
         function initHudCanvases() {
-            // 1. Three.js DNA Fragment Setup
-            function generateCircularParticleTexture() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 32;
-                canvas.height = 32;
-                const ctx = canvas.getContext('2d');
-                const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-                gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
-                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                ctx.fillStyle = gradient;
-                ctx.fillRect(0, 0, 32, 32);
-                const texture = new THREE.CanvasTexture(canvas);
-                texture.colorSpace = THREE.SRGBColorSpace;
-                return texture;
-            }
+            // 1. Flat 2D Double-Helix Wave Background (replaces 3D Three.js)
+            const dna2dCanvas = document.getElementById('dna2d-canvas');
+            const ctxDna2d = dna2dCanvas.getContext('2d');
+            let dnaPhase = 0;
 
-            const dnaContainerElem = document.getElementById('canvas-container-dna');
-            const scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 45;
+            resizeDna2dCanvas = function() {
+                dna2dCanvas.width = window.innerWidth;
+                dna2dCanvas.height = window.innerHeight;
+            };
+            resizeDna2dCanvas();
 
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            dnaContainerElem.appendChild(renderer.domElement);
+            setInterval(() => {
+                ctxDna2d.fillStyle = 'rgba(3, 5, 13, 0.28)';
+                ctxDna2d.fillRect(0, 0, dna2dCanvas.width, dna2dCanvas.height);
 
-            const pairCount = 75;
-            const curveRadius = 8.5;
-            const helixLength = 65;
+                const centerX = dna2dCanvas.width > 950 ? dna2dCanvas.width * 0.78 : dna2dCanvas.width * 0.5;
+                const amplitude = 55;
+                const stepY = 22;
+                dnaPhase += 0.035;
 
-            const strandA_Geometry = new THREE.BufferGeometry();
-            const strandB_Geometry = new THREE.BufferGeometry();
-            const rungsGeometry = new THREE.BufferGeometry();
+                for (let y = 20; y < dna2dCanvas.height - 20; y += stepY) {
+                    const angle = (y * 0.018) + dnaPhase;
+                    const x1 = centerX + Math.sin(angle) * amplitude;
+                    const x2 = centerX + Math.sin(angle + Math.PI) * amplitude;
 
-            const positionsA = [];
-            const positionsB = [];
-            const positionsRungs = [];
+                    // Base pair rung
+                    ctxDna2d.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                    ctxDna2d.lineWidth = 1.2;
+                    ctxDna2d.beginPath();
+                    ctxDna2d.moveTo(x1, y);
+                    ctxDna2d.lineTo(x2, y);
+                    ctxDna2d.stroke();
 
-            for (let i = 0; i < pairCount; i++) {
-                const progress = (i / pairCount);
-                const y = (progress * helixLength) - (helixLength / 2);
-                const angle = progress * Math.PI * 6.5;
+                    // Strand A node (Emerald)
+                    ctxDna2d.fillStyle = '#10b981';
+                    ctxDna2d.beginPath();
+                    ctxDna2d.arc(x1, y, 3.2, 0, Math.PI * 2);
+                    ctxDna2d.fill();
 
-                const xA = Math.cos(angle) * curveRadius;
-                const zA = Math.sin(angle) * curveRadius;
-                positionsA.push(xA, y, zA);
-
-                const xB = Math.cos(angle + Math.PI) * curveRadius;
-                const zB = Math.sin(angle + Math.PI) * curveRadius;
-                positionsB.push(xB, y, zB);
-
-                positionsRungs.push(xA, y, zA);
-                positionsRungs.push(xB, y, zB);
-            }
-
-            strandA_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsA, 3));
-            strandB_Geometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsB, 3));
-            rungsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positionsRungs, 3));
-
-            const safeDotTexture = generateCircularParticleTexture();
-            const materialA = new THREE.PointsMaterial({ color: 0x10b981, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-            const materialB = new THREE.PointsMaterial({ color: 0xa855f7, size: 1.8, map: safeDotTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-            const rungsMaterial = new THREE.LineBasicMaterial({ color: 0x4b5563, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending });
-
-            const pointsStrandA = new THREE.Points(strandA_Geometry, materialA);
-            const pointsStrandB = new THREE.Points(strandB_Geometry, materialB);
-            const lineRungs = new THREE.LineSegments(rungsGeometry, rungsMaterial);
-
-            dnaStructure = new THREE.Group();
-            dnaStructure.add(pointsStrandA);
-            dnaStructure.add(pointsStrandB);
-            dnaStructure.add(lineRungs);
-            dnaStructure.rotation.z = 0.35;
-            dnaStructure.position.x = window.innerWidth < 950 ? 0 : 16;
-            scene.add(dnaStructure);
-
-            function animateDNA() {
-                requestAnimationFrame(animateDNA);
-                dnaStructure.rotation.y += 0.007;
-                dnaStructure.position.y = Math.sin(Date.now() * 0.0008) * 2;
-                renderer.render(scene, camera);
-            }
-            animateDNA();
+                    // Strand B node (Radiation Violet)
+                    ctxDna2d.fillStyle = '#a855f7';
+                    ctxDna2d.beginPath();
+                    ctxDna2d.arc(x2, y, 3.2, 0, Math.PI * 2);
+                    ctxDna2d.fill();
+                }
+            }, 33);
 
             // 2. Matrix Binary Rain
             const matrixCanvas = document.getElementById('matrix-canvas');
@@ -1726,19 +2106,78 @@
                     ctxBacteria.restore();
                 }
             }, 33);
+
+            // 5. Mayank's Lab Hypothesis Constellation Canvas
+            const labCanvas = document.getElementById('lab-canvas');
+            const ctxLab = labCanvas.getContext('2d');
+            let labNodes = [];
+
+            resizeLabCanvas = function() {
+                labCanvas.width = window.innerWidth;
+                labCanvas.height = window.innerHeight;
+            };
+            resizeLabCanvas();
+
+            initLabNodes = function() {
+                labNodes = [];
+                const count = 42;
+                for (let i = 0; i < count; i++) {
+                    labNodes.push({
+                        x: Math.random() * labCanvas.width,
+                        y: Math.random() * labCanvas.height,
+                        vx: (Math.random() - 0.5) * 0.7,
+                        vy: (Math.random() - 0.5) * 0.7,
+                        r: 2 + Math.random() * 2,
+                        color: i % 3 === 0 ? '#fbbf24' : (i % 2 === 0 ? '#10b981' : '#a855f7')
+                    });
+                }
+            };
+            initLabNodes();
+
+            setInterval(() => {
+                ctxLab.fillStyle = 'rgba(3, 5, 13, 0.25)';
+                ctxLab.fillRect(0, 0, labCanvas.width, labCanvas.height);
+
+                for (let i = 0; i < labNodes.length; i++) {
+                    const n1 = labNodes[i];
+                    n1.x += n1.vx;
+                    n1.y += n1.vy;
+                    if (n1.x < 0 || n1.x > labCanvas.width) n1.vx *= -1;
+                    if (n1.y < 0 || n1.y > labCanvas.height) n1.vy *= -1;
+
+                    for (let j = i + 1; j < labNodes.length; j++) {
+                        const n2 = labNodes[j];
+                        const dx = n1.x - n2.x;
+                        const dy = n1.y - n2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            ctxLab.strokeStyle = `rgba(168, 85, 247, ${0.22 * (1 - dist / 150)})`;
+                            ctxLab.lineWidth = 1;
+                            ctxLab.beginPath();
+                            ctxLab.moveTo(n1.x, n1.y);
+                            ctxLab.lineTo(n2.x, n2.y);
+                            ctxLab.stroke();
+                        }
+                    }
+
+                    ctxLab.fillStyle = n1.color;
+                    ctxLab.beginPath();
+                    ctxLab.arc(n1.x, n1.y, n1.r, 0, Math.PI * 2);
+                    ctxLab.fill();
+                }
+            }, 33);
         }
 
         function handleHudResize() {
             if (!hudInitialized) return;
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+            resizeDna2dCanvas();
             resizeBinaryCanvas();
             resizeAtgcCanvas();
             initAtgcRows();
             resizeBacteriaCanvas();
             initBacteria();
-            dnaStructure.position.x = window.innerWidth < 950 ? 0 : 16;
+            resizeLabCanvas();
+            initLabNodes();
         }
 
         window.addEventListener('resize', handleHudResize);
