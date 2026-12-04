@@ -461,9 +461,14 @@
                     <button onclick="openHudDossier('home-view')" class="text-mintNeon hover:underline">Full Dossier ↗</button>
                 </div>
 
-                <div class="flex items-center gap-2 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 px-3 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-mintNeon animate-pulse"></span>
-                    <span>TERMINAL ONLINE</span>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleLabAudio(this)" class="font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 hover:border-mintNeon px-3 py-1.5 rounded-full transition-colors">
+                        🔊 SFX ON
+                    </button>
+                    <div class="hidden sm:flex items-center gap-2 font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-mintNeon animate-pulse"></span>
+                        <span>TERMINAL ONLINE</span>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -476,7 +481,11 @@
                         *COMPUTATIONAL RADIOBIOLOGY &amp; COMPETITIVE BUILDER*
                     </p>
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.06] mb-6">
-                        Late-night hackathons, radiation genomics &amp; shipping real software.
+                        Together, let's fight against 
+                        <span class="relative inline-block text-rose-400">
+                            CANCER
+                            <span class="absolute left-0 top-1/2 w-full h-1.5 sm:h-2 bg-rose-500 -translate-y-1/2 -rotate-2 rounded-full shadow-[0_0_16px_rgba(244,63,94,0.85)]"></span>
+                        </span>
                     </h1>
                     <p class="text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed mb-10">
                         Dual-degree undergraduate at <span class="text-white font-medium">JSS University</span> (B.Tech CS — AI &amp; ML) and <span class="text-white font-medium">University of the People</span> (B.S. Health Sciences, 3.78 GPA). Building cross-platform transcriptomic models, clinical telemetry systems, and winning national hackathons.
@@ -971,10 +980,13 @@
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <button onclick="toggleLabAudio(this)" class="font-mono text-xs text-mintNeon bg-emerald-950/80 border border-emerald-400/25 hover:border-mintNeon px-3 py-1.5 rounded-full transition-colors">
+                        🔊 SFX ON
+                    </button>
                     <button onclick="openHudDossier('home-view')" class="font-mono text-xs text-slate-300 hover:text-mintNeon transition-colors">
                         Full Portfolio ↗
                     </button>
-                    <div class="flex items-center gap-2 font-mono text-xs text-amber-300 bg-amber-950/40 border border-amber-400/30 px-3 py-1.5 rounded-full">
+                    <div class="hidden sm:flex items-center gap-2 font-mono text-xs text-amber-300 bg-amber-950/40 border border-amber-400/30 px-3 py-1.5 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span>LAB ACTIVE</span>
                     </div>
@@ -2160,6 +2172,89 @@
         }
 
         window.addEventListener('resize', handleHudResize);
+
+        /* =========================================================
+           WEB AUDIO API HOVER TONE SYNTHESIZER
+           ========================================================= */
+        (function initHoverAudio() {
+            let audioCtx = null;
+            let isMuted = false;
+            let lastPlayed = 0;
+
+            const scale = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+            let noteIndex = 0;
+
+            function unlockAudio() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            ['pointerdown', 'keydown', 'click'].forEach(evt => {
+                window.addEventListener(evt, unlockAudio, { once: true });
+            });
+
+            function playBlockTone(type = 'card') {
+                if (isMuted) return;
+                unlockAudio();
+                if (!audioCtx || audioCtx.state !== 'running') return;
+
+                const nowMs = performance.now();
+                if (nowMs - lastPlayed < 65) return;
+                lastPlayed = nowMs;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (type === 'button') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(659.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(880.00, now + 0.06);
+                } else {
+                    const freq = scale[noteIndex % scale.length];
+                    noteIndex++;
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + 0.09);
+                }
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.045, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.15);
+            }
+
+            document.addEventListener('pointerover', (e) => {
+                const block = e.target.closest('.surface-card, .hud-card, .nav-btn, button');
+                if (!block) return;
+
+                if (e.relatedTarget && block.contains(e.relatedTarget)) return;
+
+                const isBtn = block.matches('.nav-btn, button');
+                playBlockTone(isBtn ? 'button' : 'card');
+            });
+
+            window.toggleLabAudio = function(btnEl) {
+                isMuted = !isMuted;
+                if (!isMuted) {
+                    unlockAudio();
+                    playBlockTone('button');
+                }
+                document.querySelectorAll('button[onclick="toggleLabAudio(this)"]').forEach(btn => {
+                    btn.textContent = isMuted ? '🔇 SFX OFF' : '🔊 SFX ON';
+                });
+            };
+        })();
     </script>
 </body>
 </html>
