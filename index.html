@@ -113,6 +113,19 @@
         }
 
         /* =========================================================
+           DEDICATED MAYANK'S LAB PAGE (#lab-mode)
+           ========================================================= */
+        #lab-mode {
+            display: none;
+            min-height: 100vh;
+            background-color: #050a08;
+        }
+        #lab-mode.active-mode {
+            display: block;
+            animation: modeFadeIn 0.35s ease-out;
+        }
+
+        /* =========================================================
            FLAT RADIATION GENOMICS HUD DOSSIER STYLES (PORTFOLIO)
            ========================================================= */
         #hud-dossier-mode {
@@ -126,9 +139,9 @@
         }
         #hud-dossier-mode.active-mode {
             display: block;
-            animation: hudFadeIn 0.4s ease-out;
+            animation: modeFadeIn 0.4s ease-out;
         }
-        @keyframes hudFadeIn {
+        @keyframes modeFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
@@ -428,7 +441,7 @@
     <canvas id="dna-cursor-canvas"></canvas>
 
     <!-- =====================================================================
-         MODE 1: MODERN HACKER / BUILDER LANDING PAGE (WITH MAYANK'S LAB)
+         MODE 1: MODERN HACKER / BUILDER LANDING PAGE
          ===================================================================== -->
     <div id="landing-mode">
 
@@ -444,7 +457,7 @@
                     <a href="#about" class="hover:text-mintNeon transition-colors">Terminal</a>
                     <a href="#pillars" class="hover:text-mintNeon transition-colors">Focus</a>
                     <a href="#wins" class="hover:text-mintNeon transition-colors">Wins &amp; Papers</a>
-                    <a href="#lab" class="text-amber-300 hover:text-mintNeon transition-colors">Mayank's Lab ⚗️</a>
+                    <button onclick="openLabPage()" class="text-amber-300 hover:text-mintNeon transition-colors">Mayank's Lab ⚗️</button>
                     <button onclick="openHudDossier('home-view')" class="text-mintNeon hover:underline">Full Dossier ↗</button>
                 </div>
 
@@ -474,10 +487,10 @@
                             <span>Step inside</span>
                             <span>↘</span>
                         </a>
-                        <a href="#lab" class="inline-flex items-center gap-2 border border-amber-400/40 hover:border-mintNeon text-amber-300 hover:text-mintNeon font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/40">
+                        <button onclick="openLabPage()" class="inline-flex items-center gap-2 border border-amber-400/40 hover:border-mintNeon text-amber-300 hover:text-mintNeon font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/40">
                             <span>Mayank's Lab // Hypotheses</span>
                             <span>⚗️</span>
-                        </a>
+                        </button>
                         <button onclick="openHudDossier('home-view')" class="inline-flex items-center gap-2 border border-emerald-400/35 hover:border-mintNeon text-mintNeon hover:bg-emerald-950/60 font-mono text-sm px-5 py-3.5 rounded-lg transition-colors bg-emerald-950/30">
                             <span>Full Research Dossier</span>
                             <span>→</span>
@@ -844,161 +857,31 @@
             </div>
         </section>
 
-        <!-- 7. MAYANK'S LAB // HYPOTHESIS & PROTOCOL SANDBOX (LANDING PAGE SUBSECTION) -->
-        <section id="lab" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern border-b border-emerald-400/10">
-            <div class="max-w-6xl mx-auto px-5 sm:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                    <div>
-                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-300 mb-3">*MAYANK'S LAB // HYPOTHESIS &amp; PROTOCOL SANDBOX*</p>
-                        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                            Open hypotheses &amp; falsification bounds.
-                        </h2>
-                    </div>
-                    <div class="font-mono text-xs text-amber-300 bg-amber-950/30 border border-amber-400/30 px-3.5 py-2 rounded-lg shrink-0">
-                        STATUS: PRE-REGISTERED &amp; IN-SILICO
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-                    <!-- Left 8 Columns: Active Hypothesis Stream -->
-                    <div id="hypothesis-stream" class="lg:col-span-8 space-y-5">
-
-                        <div class="surface-card rounded-xl p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
-                                <span class="text-mintNeon">HYP_01 // EMERGENCY BIODOSIMETRY &amp; TRANSCRIPTOMICS</span>
-                                <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-mintNeon">VALIDATED IN-SILICO</span>
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-                                Minimal 4-Gene p53 Core Panel Parity vs. High-Dimensional ML
-                            </h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                                <li><strong class="text-white">Hypothesis (H₁):</strong> A parsimonious 4-gene p53 transcriptional core (<em>CDKN1A, BAX, CCNG1, GADD45A</em>) achieves non-inferior acute radiation dose classification (AUROC within ±0.02) compared to regularized high-dimensional models across independent peripheral blood cohorts.</li>
-                                <li><strong class="text-white">Falsification Criterion:</strong> Reject if penalized multi-gene LASSO/XGBoost signatures exceed the 4-gene panel by &gt;0.05 AUROC on held-out cross-platform cohorts (microarray → RNA-seq).</li>
-                            </ul>
-                        </div>
-
-                        <div class="surface-card rounded-xl p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
-                                <span class="text-mintNeon">HYP_02 // UNCERTAINTY QUANTIFICATION &amp; DOMAIN SHIFT</span>
-                                <span class="px-2.5 py-0.5 rounded bg-purple-500/15 border border-purple-400/35 text-purple-300">FORMAL BOUND</span>
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-                                Discrimination–Calibration Decoupling Under Cross-Platform Transcriptomic Transfer
-                            </h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                                <li><strong class="text-white">Hypothesis (H₁):</strong> Rank-order discrimination (AUROC) can remain invariant (&gt;0.90) during cross-platform transcriptomic transfer while expected calibration error (ECE) and conformal prediction intervals collapse due to affine batch/platform scaling.</li>
-                                <li><strong class="text-white">Falsification Criterion:</strong> Test via paired microarray/RNA-seq radiation cohorts (NCBI GEO) and Broad DepMap vs. NCI-60 CellMiner gene harmonization (17,623 HGNC genes).</li>
-                            </ul>
-                        </div>
-
-                        <div class="surface-card rounded-xl p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
-                                <span class="text-mintNeon">HYP_03 // TRACK-STRUCTURE BIOPHYSICS</span>
-                                <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-amber-300">SIMULATION ACTIVE</span>
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-                                LET-Dependent Radiolysis Coupling to Chromatin Compartmentalization
-                            </h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                                <li><strong class="text-white">Hypothesis (H₁):</strong> High-LET ion tracks induce clustered hydroxyl radical nanodomains that disrupt topologically associating domain (TAD) boundaries faster than low-LET sparse ionization at equivalent absorbed dose, driving delayed 24h residual γ-H2AX foci kinetics.</li>
-                                <li><strong class="text-white">Dataset / Benchmark:</strong> PIDE 3.4 particle irradiation database coupled with track-structure radiolysis descriptors.</li>
-                            </ul>
-                        </div>
-
-                        <div class="surface-card rounded-xl p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
-                                <span class="text-mintNeon">HYP_04 // CLINICAL ONCOLOGY &amp; MULTI-OMICS</span>
-                                <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-amber-300">PROTOCOL ACTIVE</span>
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-                                Bypass Pathway Convergence in Next-Generation EGFR/ALK TKI Resistance
-                            </h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                                <li><strong class="text-white">Hypothesis (H₁):</strong> Acquired resistance to 3rd/4th-generation EGFR/ALK inhibitors in NSCLC converges on reproducible transcriptomic-methylation state transitions detectable prior to radiographic progression.</li>
-                                <li><strong class="text-white">Protocol:</strong> Registered systematic review (PROSPERO CRD420251137501) paired with TCGA multi-omics stratification.</li>
-                            </ul>
-                        </div>
-
-                    </div>
-
-                    <!-- Right 4 Columns: Interactive Hypothesis Proposal Console -->
-                    <div class="lg:col-span-4 surface-card rounded-xl p-6 border-amber-400/25">
-                        <div class="font-mono text-xs text-amber-300 mb-2">SANDBOX CONSOLE // LOG H₁</div>
-                        <h3 class="text-xl font-bold text-white mb-2">Propose / Log Hypothesis</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                            Draft a working hypothesis, define its falsification metric, and append it directly to the live lab registry.
-                        </p>
-
-                        <form id="hypothesis-form" class="space-y-3.5 font-mono text-xs">
-                            <div>
-                                <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-domain">Research Domain</label>
-                                <select id="hyp-domain" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-slate-200 outline-none">
-                                    <option value="COMPUTATIONAL RADIOBIOLOGY">Computational Radiobiology</option>
-                                    <option value="UNCERTAINTY QUANTIFICATION">Uncertainty Quantification</option>
-                                    <option value="MULTI-OMICS / TCGA">Multi-Omics / TCGA</option>
-                                    <option value="TRACK-STRUCTURE BIOPHYSICS">Track-Structure Biophysics</option>
-                                    <option value="CLINICAL TELEMETRY / AI">Clinical Telemetry / AI</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-title">Hypothesis Title</label>
-                                <input id="hyp-title" type="text" required placeholder="e.g., Conformal Bounds for LET Transfer" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600">
-                            </div>
-
-                            <div>
-                                <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-statement">Testable Claim (H₁)</label>
-                                <textarea id="hyp-statement" rows="3" required placeholder="State measurable mechanism or model behavior..." class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600"></textarea>
-                            </div>
-
-                            <div>
-                                <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-falsify">Falsification / Dataset</label>
-                                <input id="hyp-falsify" type="text" required placeholder="e.g., Reject if ECE > 0.15 on PIDE 3.4" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600">
-                            </div>
-
-                            <button type="submit" class="w-full bg-emeraldNeon hover:bg-mintNeon text-obsidian font-bold py-3 px-4 rounded-lg transition-colors shadow-[0_0_20px_rgba(16,185,129,0.25)]">
-                                + Commit to Lab Log
-                            </button>
-                        </form>
-
-                        <div id="hyp-toast" class="hidden mt-4 font-mono text-xs text-mintNeon bg-emerald-950/90 border border-emerald-400/40 px-3.5 py-2.5 rounded-lg">
-                            ✓ Hypothesis committed to Mayank's Lab registry.
-                        </div>
-
-                        <div class="mt-6 pt-4 border-t border-emerald-400/15 font-mono text-xs">
-                            <div class="text-slate-400 mb-1.5">Want to co-test a protocol or request a 1-page proposal?</div>
-                            <a href="mailto:mayanksr2728@gmail.com?subject=Hypothesis%20Collaboration%20//%20Mayank's%20Lab" class="text-amber-300 hover:text-mintNeon underline">
-                                → Dispatch via mayanksr2728@gmail.com
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. Move Forward CTA -> Opens Full Portfolio HUD Dossier + Collaboration Signup -->
+        <!-- 7. Move Forward CTA -> Opens Full Portfolio HUD Dossier & Mayank's Lab Page + Collaboration Signup -->
         <section id="connect" class="py-20 sm:py-28 bg-obsidian bg-grid-pattern">
             <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
 
-                <!-- Prominent "Move Forward" Portfolio Dossier Launcher Card -->
+                <!-- Prominent "Move Forward" Portfolio Dossier & Lab Launcher Card -->
                 <div class="surface-card rounded-2xl p-8 sm:p-12 border-emerald-400/35 relative overflow-hidden">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                         <div class="max-w-2xl">
-                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*MOVE FORWARD // FULL ACADEMIC PORTFOLIO ARCHIVE*</p>
+                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-mintNeon mb-3">*MOVE FORWARD // FULL ACADEMIC PORTFOLIO &amp; LAB*</p>
                             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-                                Explore the complete Radiation Genomics Portfolio Dossier.
+                                Explore the complete Radiation Genomics Portfolio or enter Mayank's Lab.
                             </h2>
                             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                                Dive into the interactive 4-module terminal archive featuring full academic credentials, every peer-reviewed manuscript and PROSPERO protocol, wet/dry laboratory logs, grants, and academic honors.
+                                Dive into the interactive 4-module portfolio archive featuring full academic credentials, peer-reviewed manuscripts, wet/dry laboratory logs, and honors—or open <strong>Mayank's Lab</strong> on its own dedicated page to inspect and propose testable hypotheses.
                             </p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                        <div class="flex flex-col gap-3 shrink-0">
                             <button onclick="openHudDossier('home-view')" class="inline-flex items-center justify-center gap-3 bg-emeraldNeon hover:bg-mintNeon text-obsidian font-mono font-bold text-sm px-7 py-4 rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.35)]">
-                                <span>MOVE FORWARD: FULL DOSSIER</span>
+                                <span>MOVE FORWARD: FULL PORTFOLIO</span>
                                 <span>→</span>
+                            </button>
+                            <button onclick="openLabPage()" class="inline-flex items-center justify-center gap-3 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-300 font-mono font-bold text-sm px-7 py-3.5 rounded-xl transition-all">
+                                <span>OPEN MAYANK'S LAB PAGE</span>
+                                <span>⚗️</span>
                             </button>
                             <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
                                 <button onclick="openHudDossier('projects-view')" class="px-2.5 py-2 rounded-lg bg-obsidian/80 border border-emerald-400/25 hover:border-mintNeon text-mintNeon">02 // Papers</button>
@@ -1043,7 +926,7 @@
             </div>
         </section>
 
-        <!-- 9. Footer -->
+        <!-- 8. Footer -->
         <footer class="border-t border-emerald-400/15 bg-[#030705] py-12">
             <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
@@ -1073,7 +956,187 @@
 
 
     <!-- =====================================================================
-         MODE 2: FULL RADIATION GENOMICS PORTFOLIO DOSSIER (4 MODULES, FLAT 2D)
+         MODE 2: DEDICATED MAYANK'S LAB PAGE (STANDALONE SECTION VIEW)
+         ===================================================================== -->
+    <div id="lab-mode" class="bg-obsidian bg-grid-pattern text-slate-200">
+
+        <!-- Lab Top Navigation -->
+        <nav class="sticky top-0 z-50 border-b border-emerald-400/15 bg-[#082418]/90 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeLabPage()" class="font-mono text-xs px-3.5 py-2 rounded-lg bg-emerald-950/90 border border-emerald-400/35 hover:border-mintNeon text-mintNeon transition-colors">
+                        ← BACK TO HOME
+                    </button>
+                    <span class="hidden sm:inline font-mono text-xs text-amber-300 tracking-wider">MAYANK'S LAB // HYPOTHESIS SANDBOX</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="openHudDossier('home-view')" class="font-mono text-xs text-slate-300 hover:text-mintNeon transition-colors">
+                        Full Portfolio ↗
+                    </button>
+                    <div class="flex items-center gap-2 font-mono text-xs text-amber-300 bg-amber-950/40 border border-amber-400/30 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>LAB ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Lab Hero Header -->
+        <header class="hero-gradient bg-grid-pattern border-b border-emerald-400/15 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="max-w-3xl">
+                        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-amber-300 mb-3">
+                            *MAYANK'S LAB // HYPOTHESIS &amp; PROTOCOL INCUBATOR*
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-4">
+                            Open scientific hypotheses &amp; falsification bounds.
+                        </h1>
+                        <p class="text-sm sm:text-lg text-slate-300 leading-relaxed">
+                            A dedicated workspace for pre-registered computational radiobiology hypotheses, cross-platform uncertainty bounds, and in-silico protocol validation. Propose a testable claim or inspect active experiments below.
+                        </p>
+                    </div>
+                    <div class="font-mono text-xs text-amber-300 bg-amber-950/40 border border-amber-400/35 px-4 py-2.5 rounded-lg shrink-0">
+                        REGISTRY STATUS: PRE-REGISTERED &amp; IN-SILICO
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Lab Content -->
+        <main class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Left 8 Columns: Active Hypothesis Stream -->
+                <div id="hypothesis-stream" class="lg:col-span-8 space-y-5">
+
+                    <div class="surface-card rounded-xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
+                            <span class="text-mintNeon">HYP_01 // EMERGENCY BIODOSIMETRY &amp; TRANSCRIPTOMICS</span>
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-mintNeon">VALIDATED IN-SILICO</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
+                            Minimal 4-Gene p53 Core Panel Parity vs. High-Dimensional ML
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+                            <li><strong class="text-white">Hypothesis (H₁):</strong> A parsimonious 4-gene p53 transcriptional core (<em>CDKN1A, BAX, CCNG1, GADD45A</em>) achieves non-inferior acute radiation dose classification (AUROC within ±0.02) compared to regularized high-dimensional models across independent peripheral blood cohorts.</li>
+                            <li><strong class="text-white">Falsification Criterion:</strong> Reject if penalized multi-gene LASSO/XGBoost signatures exceed the 4-gene panel by &gt;0.05 AUROC on held-out cross-platform cohorts (microarray → RNA-seq).</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
+                            <span class="text-mintNeon">HYP_02 // UNCERTAINTY QUANTIFICATION &amp; DOMAIN SHIFT</span>
+                            <span class="px-2.5 py-0.5 rounded bg-purple-500/15 border border-purple-400/35 text-purple-300">FORMAL BOUND</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
+                            Discrimination–Calibration Decoupling Under Cross-Platform Transcriptomic Transfer
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+                            <li><strong class="text-white">Hypothesis (H₁):</strong> Rank-order discrimination (AUROC) can remain invariant (&gt;0.90) during cross-platform transcriptomic transfer while expected calibration error (ECE) and conformal prediction intervals collapse due to affine batch/platform scaling.</li>
+                            <li><strong class="text-white">Falsification Criterion:</strong> Test via paired microarray/RNA-seq radiation cohorts (NCBI GEO) and Broad DepMap vs. NCI-60 CellMiner gene harmonization (17,623 HGNC genes).</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
+                            <span class="text-mintNeon">HYP_03 // TRACK-STRUCTURE BIOPHYSICS</span>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-amber-300">SIMULATION ACTIVE</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
+                            LET-Dependent Radiolysis Coupling to Chromatin Compartmentalization
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+                            <li><strong class="text-white">Hypothesis (H₁):</strong> High-LET ion tracks induce clustered hydroxyl radical nanodomains that disrupt topologically associating domain (TAD) boundaries faster than low-LET sparse ionization at equivalent absorbed dose, driving delayed 24h residual γ-H2AX foci kinetics.</li>
+                            <li><strong class="text-white">Dataset / Benchmark:</strong> PIDE 3.4 particle irradiation database coupled with track-structure radiolysis descriptors.</li>
+                        </ul>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
+                            <span class="text-mintNeon">HYP_04 // CLINICAL ONCOLOGY &amp; MULTI-OMICS</span>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-amber-300">PROTOCOL ACTIVE</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
+                            Bypass Pathway Convergence in Next-Generation EGFR/ALK TKI Resistance
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+                            <li><strong class="text-white">Hypothesis (H₁):</strong> Acquired resistance to 3rd/4th-generation EGFR/ALK inhibitors in NSCLC converges on reproducible transcriptomic-methylation state transitions detectable prior to radiographic progression.</li>
+                            <li><strong class="text-white">Protocol:</strong> Registered systematic review (PROSPERO CRD420251137501) paired with TCGA multi-omics stratification.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Right 4 Columns: Interactive Hypothesis Proposal Console -->
+                <div class="lg:col-span-4 surface-card rounded-xl p-6 border-amber-400/25 sticky top-24">
+                    <div class="font-mono text-xs text-amber-300 mb-2">SANDBOX CONSOLE // LOG H₁</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Propose / Log Hypothesis</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                        Draft a working hypothesis, define its falsification metric, and append it directly to the live lab registry.
+                    </p>
+
+                    <form id="hypothesis-form" class="space-y-3.5 font-mono text-xs">
+                        <div>
+                            <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-domain">Research Domain</label>
+                            <select id="hyp-domain" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-slate-200 outline-none">
+                                <option value="COMPUTATIONAL RADIOBIOLOGY">Computational Radiobiology</option>
+                                <option value="UNCERTAINTY QUANTIFICATION">Uncertainty Quantification</option>
+                                <option value="MULTI-OMICS / TCGA">Multi-Omics / TCGA</option>
+                                <option value="TRACK-STRUCTURE BIOPHYSICS">Track-Structure Biophysics</option>
+                                <option value="CLINICAL TELEMETRY / AI">Clinical Telemetry / AI</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-title">Hypothesis Title</label>
+                            <input id="hyp-title" type="text" required placeholder="e.g., Conformal Bounds for LET Transfer" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600">
+                        </div>
+
+                        <div>
+                            <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-statement">Testable Claim (H₁)</label>
+                            <textarea id="hyp-statement" rows="3" required placeholder="State measurable mechanism or model behavior..." class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-mintNeon uppercase tracking-wider mb-1.5" for="hyp-falsify">Falsification / Dataset</label>
+                            <input id="hyp-falsify" type="text" required placeholder="e.g., Reject if ECE > 0.15 on PIDE 3.4" class="w-full bg-obsidian/90 border border-emerald-400/30 focus:border-mintNeon rounded-lg px-3 py-2.5 text-white outline-none placeholder:text-slate-600">
+                        </div>
+
+                        <button type="submit" class="w-full bg-emeraldNeon hover:bg-mintNeon text-obsidian font-bold py-3 px-4 rounded-lg transition-colors shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+                            + Commit to Lab Log
+                        </button>
+                    </form>
+
+                    <div id="hyp-toast" class="hidden mt-4 font-mono text-xs text-mintNeon bg-emerald-950/90 border border-emerald-400/40 px-3.5 py-2.5 rounded-lg">
+                        ✓ Hypothesis committed to Mayank's Lab registry.
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-emerald-400/15 font-mono text-xs">
+                        <div class="text-slate-400 mb-1.5">Want to co-test a protocol or request a 1-page proposal?</div>
+                        <a href="mailto:mayanksr2728@gmail.com?subject=Hypothesis%20Collaboration%20//%20Mayank's%20Lab" class="text-amber-300 hover:text-mintNeon underline">
+                            → Dispatch via mayanksr2728@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Lab Footer -->
+        <footer class="border-t border-emerald-400/15 bg-[#030705] py-8">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+                <span>MAYANK'S LAB // COMPUTATIONAL RADIOBIOLOGY &amp; UQ SANDBOX</span>
+                <button onclick="closeLabPage()" class="text-mintNeon hover:underline">← Return to Landing Page</button>
+            </div>
+        </footer>
+
+    </div> <!-- END #lab-mode -->
+
+
+    <!-- =====================================================================
+         MODE 3: FULL RADIATION GENOMICS PORTFOLIO DOSSIER (4 MODULES, FLAT 2D)
          ===================================================================== -->
     <div id="hud-dossier-mode">
 
@@ -1607,12 +1670,27 @@
         })();
 
         /* =========================================================
-           MODE SWITCHING (LANDING PAGE <-> PORTFOLIO HUD DOSSIER)
+           PAGE NAVIGATION (LANDING <-> MAYANK'S LAB <-> PORTFOLIO DOSSIER)
            ========================================================= */
         let hudInitialized = false;
 
+        function openLabPage() {
+            document.getElementById('landing-mode').style.display = 'none';
+            document.getElementById('hud-dossier-mode').classList.remove('active-mode');
+            document.getElementById('lab-mode').classList.add('active-mode');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function closeLabPage() {
+            document.getElementById('lab-mode').classList.remove('active-mode');
+            document.getElementById('hud-dossier-mode').classList.remove('active-mode');
+            document.getElementById('landing-mode').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
         function openHudDossier(initialView = 'home-view') {
             document.getElementById('landing-mode').style.display = 'none';
+            document.getElementById('lab-mode').classList.remove('active-mode');
             const hudMode = document.getElementById('hud-dossier-mode');
             hudMode.classList.add('active-mode');
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1632,6 +1710,7 @@
 
         function closeHudDossier() {
             document.getElementById('hud-dossier-mode').classList.remove('active-mode');
+            document.getElementById('lab-mode').classList.remove('active-mode');
             document.getElementById('landing-mode').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
@@ -1748,9 +1827,8 @@
                 return;
             }
             if (clean === 'lab') {
-                appendTerminalLine(clean, "Scrolling to Mayank's Lab // Hypothesis & Protocol Sandbox...");
-                const labSection = document.getElementById('lab');
-                if (labSection) labSection.scrollIntoView({ behavior: 'smooth' });
+                appendTerminalLine(clean, "Opening Mayank's Lab dedicated page...");
+                setTimeout(() => openLabPage(), 300);
                 return;
             }
             const reply = commands[clean] || `Command not found: '${clean}'. Type 'help' for valid commands.`;
@@ -1765,7 +1843,7 @@
             terminalInput.value = '';
         });
 
-        // Mayank's Lab Interactive Hypothesis Proposer (Landing Page Section)
+        // Mayank's Lab Interactive Hypothesis Proposer (Dedicated Page)
         const hypothesisForm = document.getElementById('hypothesis-form');
         const hypothesisStream = document.getElementById('hypothesis-stream');
         const hypToast = document.getElementById('hyp-toast');
